@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC CRM</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    .hide-auth {
+      display: none !important;
+    }
+  </style>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- ================= NAVBAR ================= -->
+<header class="w-full bg-white/90 backdrop-blur border-b border-orange-100 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="text-2xl font-extrabold tracking-wide">
+      <span class="text-orange-500">PC</span>
+      <span class="text-gray-900">CRM</span>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:block">
+      <ul class="flex items-center gap-8 text-gray-700 font-medium">
+        <li><a href="index.html" class="hover:text-orange-500 transition">Home</a></li>
+        <li><a href="#" class="hover:text-orange-500 transition">Features</a></li>
+        <li><a href="pricing.html" class="hover:text-orange-500 transition">Pricing</a></li>
+        
+        <!-- User button - hidden by default -->
+        <li id="userBtn" class="hide-auth">
+          <a href="dashboard.html" class="hover:text-orange-500 transition">User</a>
+        </li>
+
+        <li class="h-6 w-px bg-gray-300" id="navDivider"></li>
+        <li id="loginBtn"><a href="login.html" class="hover:text-orange-500 transition">Log in</a></li>
+        <li id="signupBtn">
+          <a href="signup.html"
+             class="px-5 py-2 rounded-full bg-orange-500 text-white font-semibold
+                    hover:bg-orange-600 transition shadow-sm">
+            Sign Up
+          </a>
+        </li>
+        <!-- logout button here -->
+        <li id="logoutBtn" class="hide-auth">
+          <button onclick="logout()"
+             class="px-5 py-2 rounded-full bg-gray-500 text-white font-semibold
+                    hover:bg-gray-600 transition shadow-sm">
+            Logout
+          </button>
+        </li>
+      </ul>
+    </nav>
+    
+
+    <!-- Hamburger (Mobile Only) -->
+    <button onclick="toggleMenu()" class="md:hidden text-2xl text-gray-700">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-orange-100">
+    <ul class="flex flex-col px-6 py-4 gap-4 text-gray-700 font-medium">
+      <li><a href="index.html" class="hover:text-orange-500">Home</a></li>
+      <li><a href="#" class="hover:text-orange-500">Features</a></li>
+      <li><a href="pricing.html" class="hover:text-orange-500">Pricing</a></li>
+      
+      <!-- Mobile User button - hidden by default -->
+      <li id="mobileUserBtn" class="hide-auth">
+        <a href="dashboard.html" class="hover:text-orange-500">User</a>
+      </li>
+
+      <li class="border-t pt-4" id="mobileLoginBtn">
+        <a href="login.html" class="hover:text-orange-500">Log in</a>
+      </li>
+
+      <li id="mobileSignupBtn">
+        <a href="signup.html"
+           class="block text-center px-5 py-2 rounded-full bg-orange-500
+                  text-white font-semibold hover:bg-orange-600 transition shadow-sm">
+          Sign Up
+        </a>
+      </li>
+
+      <li id="mobileLogoutBtn" class="hide-auth">
+        <button onclick="logout()"
+           class="w-full px-5 py-2 rounded-full bg-gray-500 text-white font-semibold
+                  hover:bg-gray-600 transition shadow-sm">
+          Logout
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+
+<!-- ===== LOGIN SECTION ===== -->
+<section class="pt-28 pb-20 flex items-center justify-center">
+  <div class="w-full max-w-md px-6 text-center">
+
+    <h1 class="text-4xl font-extrabold text-gray-900">Welcome Back 👋</h1>
+    <p class="text-gray-600 mt-2">
+      Login to continue to <span class="font-semibold text-orange-500">PC CRM</span>
+    </p>
+
+    <div class="bg-white shadow-2xl rounded-2xl p-8 mt-10 border border-orange-100">
+
+      <!-- Email -->
+      <label class="block text-left font-semibold mb-1 text-gray-700">Email Address</label>
+      <div class="relative mb-5">
+        <input type="email"
+               class="w-full border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 rounded-lg px-4 py-3 pr-10 outline-none"
+               placeholder="you@example.com">
+        <i class="fa-regular fa-envelope absolute right-3 top-3.5 text-gray-400"></i>
+      </div>
+
+      <!-- Password -->
+      <label class="block text-left font-semibold mb-1 text-gray-700">Password</label>
+      <div class="relative mb-3">
+        <input id="password"
+               type="password"
+               class="w-full border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 rounded-lg px-4 py-3 pr-12 outline-none"
+               placeholder="Enter your password">
+
+        <button type="button"
+                onclick="togglePassword()"
+                class="absolute right-3 top-3.5 text-gray-400 hover:text-orange-500">
+          <i id="eyeIcon" class="fa-regular fa-eye"></i>
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center text-sm mt-2 mb-6">
+        <label class="flex items-center gap-2 text-gray-600">
+          <input type="checkbox" class="w-4 h-4 accent-orange-500">
+          Remember me
+        </label>
+        <a href="forgotpassword.html" class="text-orange-500 hover:underline">Forgot password?</a>
+      </div>
+
+      <button onclick="loginUser()"
+              class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-lg transition shadow-lg">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </button>
+    </div>
+
+    <p class="mt-6 text-gray-700">
+      Don’t have an account?
+      <a href="signup.html" class="text-orange-500 font-semibold hover:underline">Create one</a>
+    </p>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-[#1f1f1f] text-gray-300 pt-16 pb-10">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+
+    <div>
+      <span class="text-3xl font-bold text-orange-500">PC CRM</span>
+      <p class="mt-6 leading-relaxed">
+        Powerful CRM tools designed to grow your business faster and smarter.
+      </p>
+      <div class="flex gap-5 mt-6 text-xl">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold text-white">Quick Links</h3>
+      <ul class="mt-6 space-y-3">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold text-white">Account</h3>
+      <ul class="mt-6 space-y-3">
+        <li><a href="#">Login</a></li>
+        <li><a href="#">Sign Up</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-gray-700 text-center text-sm text-gray-400">
+    © 2025 PC CRM. All rights reserved.
+  </div>
+</footer>
+
+<!-- ===== LOGIN SUCCESS POPUP ===== -->
+<div id="loginSuccessModal"
+     class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50">
+
+  <div class="bg-white rounded-2xl p-8 w-full max-w-md text-center shadow-2xl animate-scale">
+    <i class="fa-solid fa-circle-check text-green-500 text-6xl mb-4"></i>
+
+    <h2 class="text-2xl font-bold text-gray-800">
+      Login Successful 🎉
+    </h2>
+
+    <p class="text-gray-600 mt-3">
+      Welcome back to <span class="font-semibold text-orange-500">PC CRM</span>.
+      Redirecting to your dashboard…
+    </p>
+
+    <button onclick="goToDashboard()"
+            class="mt-6 px-6 py-3 bg-orange-500 hover:bg-orange-600
+                   text-white font-semibold rounded-lg shadow transition">
+      Go to Dashboard
+    </button>
+  </div>
+</div>
+
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  function togglePassword() {
+    const password = document.getElementById("password");
+    const icon = document.getElementById("eyeIcon");
+
+    if (password.type === "password") {
+      password.type = "text";
+      icon.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+      password.type = "password";
+      icon.classList.replace("fa-eye-slash", "fa-eye");
+    }
+  }
+
+  function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("hidden");
+  }
+
+  async function loginUser() {
+    console.log("Login button clicked");
+    const email = document.querySelector("input[type='email']").value;
+    const password = document.getElementById("password").value;
+    const rememberMe = document.querySelector("input[type='checkbox']").checked;
+
+body: JSON.stringify({ email, password, rememberMe })
+
+
+    const res = await fetch("http://localhost:5000/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+    // return data;
+console.log("logindata",data);
+    if (res.ok) {
+      localStorage.setItem("token", data.token);
+
+      // ✅ SHOW POPUP
+      const modal = document.getElementById("loginSuccessModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      // ⏳ Auto redirect after 2 seconds
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 2000);
+
+    } else {
+      alert(data.message || "Login failed");
+    }
+  }
+
+  function goToDashboard() {
+    window.location.href = "dashboard.html";
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - eAlbum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#fdeeee]">
+ <!-- ================= NAVBAR ================= -->
+<header class="w-full bg-white/90 backdrop-blur border-b border-orange-100 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="text-2xl font-extrabold tracking-wide">
+      <span class="text-orange-500">PC</span>
+      <span class="text-gray-900">CRM</span>
+    </div>
+
+    <!-- Desktop Nav (UNCHANGED) -->
+    <nav class="hidden md:block">
+      <ul class="flex items-center gap-8 text-gray-700 font-medium">
+        <li><a href="index.html" class="hover:text-orange-500 transition">Home</a></li>
+        <li><a href="#" class="hover:text-orange-500 transition">Features</a></li>
+        <li><a href="pricing.html" class="hover:text-orange-500 transition">Pricing</a></li>
+        
+        <li class="h-6 w-px bg-gray-300"></li>
+        <li><a href="login.html" class="hover:text-orange-500 transition">Log in</a></li>
+        <li>
+          <a href="signup.html"
+             class="px-5 py-2 rounded-full bg-orange-500 text-white font-semibold
+                    hover:bg-orange-600 transition shadow-sm">
+            Sign Up
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+
+    <!-- Hamburger (Mobile Only) -->
+    <button onclick="toggleMenu()" class="md:hidden text-2xl text-gray-700">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-orange-100">
+    <ul class="flex flex-col px-6 py-4 gap-4 text-gray-700 font-medium">
+      <li><a href="index.html" class="hover:text-orange-500">Home</a></li>
+      <li><a href="#" class="hover:text-orange-500">Features</a></li>
+      <li><a href="pricing.html" class="hover:text-orange-500">Pricing</a></li>
+      
+
+      <li class="border-t pt-4">
+        <a href="login.html" class="hover:text-orange-500">Log in</a>
+      </li>
+
+      <li>
+        <a href="signup.html"
+           class="block text-center px-5 py-2 rounded-full bg-orange-500
+                  text-white font-semibold hover:bg-orange-600 transition shadow-sm">
+          Sign Up
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+
+
+    <!-- Pricing Cards -->
+    <section class="max-w-7xl mx-auto px-4 mt-12 mb-20">
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Free Plan -->
+            <div class="bg-white rounded-3xl shadow-lg p-8 border border-gray-200">
+                <h3 class="text-2xl font-bold text-gray-800 text-center">Free</h3>
+                <p class="text-center text-4xl font-bold mt-4">₹0
+                    <span class="text-lg font-medium text-gray-600">/month</span>
+                </p>
+
+                <p class="text-center mt-4 text-gray-600">
+                    Perfect for getting started with digital flipbooks
+                </p>
+
+                <ul class="mt-6 space-y-3 text-gray-700">
+                    <li>✔ Create 1 Studio Profile</li>
+                    <li>✔ 1 Flipbook</li>
+                    <li>✔ Add Studio Social Media Link</li>
+                    <li>✔ Add Song & Edit</li>
+                    <li>✔ Re-Arrange Sheets</li>
+                    <li>✔ Download QR Code</li>
+                    <li>✔ Chat Support 24 Hours</li>
+                </ul>
+
+                <button class="w-full mt-8 py-3 rounded-xl bg-gray-100 text-gray-800 font-semibold">
+                    Get Started Free
+                </button>
+            </div>
+
+            <!-- Basic Plan -->
+            <div class="bg-white rounded-3xl shadow-lg p-8 border border-gray-200">
+                <h3 class="text-2xl font-bold text-gray-800 text-center">Basic</h3>
+                <p class="text-center text-4xl font-bold mt-4">₹189
+                    <span class="text-lg font-medium text-gray-600">/month</span>
+                </p>
+
+                <p class="text-center mt-4 text-gray-600">
+                    Ideal for small studios and creators
+                </p>
+
+                <ul class="mt-6 space-y-3 text-gray-700">
+                    <li>✔ Create 1 Studio Profile</li>
+                    <li>✔ 40 Flipbooks</li>
+                    <li>✔ Add Studio Social Media Link</li>
+                    <li>✔ Add Song & Edit</li>
+                    <li>✔ Re-Arrange Sheets</li>
+                    <li>✔ Download QR Code</li>
+                    <li>✔ Priority Email Support</li>
+                </ul>
+
+                <button class="w-full mt-8 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">
+                    Subscribe Now
+                </button>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 border-2 border-red-500 relative">
+                
+                <!-- Most Popular Badge -->
+                <span
+                    class="absolute -top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white px-6 py-1 rounded-full text-sm font-semibold">
+                    Most Popular
+                </span>
+
+                <h3 class="text-2xl font-bold text-gray-800 text-center mt-3">Pro</h3>
+                <p class="text-center text-4xl font-bold mt-4">₹999
+                    <span class="text-lg font-medium text-gray-600">/yearly</span>
+                </p>
+
+                <p class="text-center mt-4 text-gray-600">
+                    For professional studios & growing businesses
+                </p>
+
+                <ul class="mt-6 space-y-3 text-gray-700">
+                    <li>✔ Create Unlimited Studio Profiles</li>
+                    <li>✔ 100 Flipbooks</li>
+                    <li>✔ Add Studio Social Media Link</li>
+                    <li>✔ Add Song & Edit</li>
+                    <li>✔ Re-Arrange Sheets</li>
+                    <li>✔ Download QR Code</li>
+                    <li>✔ Premium Support & Custom Branding</li>
+                </ul>
+
+                <button class="w-full mt-8 py-3 rounded-xl bg-red-600 text-white font-semibold hover:bg-red-700">
+                    Subscribe Now
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="bg-white py-16 mt-10">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-extrabold text-center text-gray-800">
+                Frequently Asked Questions
+            </h2>
+            <p class="text-center text-gray-600 mt-2">
+                Everything you need to know about our pricing
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-12 mt-12">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-800">Can I change plans anytime?</h3>
+                    <p class="text-gray-600 mt-2">
+                        Yes, you can upgrade or downgrade your plan at any time.  
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-800">What features are included?</h3>
+                    <p class="text-gray-600 mt-2">
+                        All plans include social media integration, editing tools, flipbook management, and more.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+<footer class="bg-[#1f1f1f] text-gray-300 pt-16 pb-10">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+
+        <!-- Left section -->
+        <div>
+            <div class="flex items-center gap-2">
+                <span class="text-3xl font-bold text-orange-600">PC CRM</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-7 h-7 text-orange-600" viewBox="0 0 16 16">
+                    <path d="M8 1.5A1.5 1.5 0 0 0 6.5 3v10A1.5 1.5 0 0 0 8 14.5h6A1.5 1.5 0 0 0 15.5 13V3A1.5 1.5 0 0 0 14 1.5H8z"/>
+                </svg>
+            </div>
+
+            <p class="mt-6 leading-relaxed">
+                Transform your memories into stunning digital flipbooks.
+                Professional templates, easy-to-use interface, and beautiful
+                results that will last forever.
+            </p>
+
+            <!-- Social icons -->
+            <div class="flex items-center gap-5 mt-6 text-xl">
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+            <h3 class="text-lg font-semibold text-white">Quick Links</h3>
+            <ul class="mt-6 space-y-3">
+                <li><a href="#" class="hover:text-white">Home</a></li>
+                <li><a href="#" class="hover:text-white">Demo</a></li>
+                <li><a href="#" class="hover:text-white">Pricing</a></li>
+                <li><a href="#" class="hover:text-white">About Us</a></li>
+                <li><a href="#" class="hover:text-white">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Account Links -->
+        <div>
+            <h3 class="text-lg font-semibold text-white">Account</h3>
+            <ul class="mt-6 space-y-3">
+                <li><a href="#" class="hover:text-white">Login</a></li>
+                <li><a href="#" class="hover:text-white">Sign Up</a></li>
+                <li><a href="#" class="hover:text-white">Forgot Password</a></li>
+                <li><a href="#" class="hover:text-white">Help & Support</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+
+        <p class="text-gray-400">
+            © 2025 FlipBook Studio. All rights reserved.
+        </p>
+
+        <div class="flex gap-6">
+            <a href="#" class="hover:text-white">Privacy Policy</a>
+            <a href="#" class="hover:text-white">Terms of Service</a>
+            <a href="#" class="hover:text-white">Cookie Policy</a>
+        </div>
+    </div>
+
+</footer>
+
+
+</body>
+</html>

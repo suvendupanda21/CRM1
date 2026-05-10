@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Accounts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body class="bg-slate-100">
+
+<div class="flex min-h-screen">
+ 
+
+  <!-- ===== LEFT ICON SIDEBAR ===== -->
+  <aside class="w-16 bg-white border-r flex flex-col items-center py-6 space-y-6">
+    <i class="fa-regular fa-envelope text-gray-400"></i>
+    <i class="fa-solid fa-user-plus text-gray-400"></i>
+    <i class="fa-solid fa-users text-gray-400"></i>
+    <i class="fa-solid fa-building text-blue-600"></i>
+    <i class="fa-solid fa-chart-line text-gray-400"></i>
+    <i class="fa-solid fa-filter text-gray-400"></i>
+    <i class="fa-solid fa-check text-gray-400"></i>
+    <i class="fa-solid fa-file-lines text-gray-400"></i>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="flex-1 p-6">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-xl font-semibold text-blue-600">Contacts</h1>
+      <div class="text-sm text-blue-500">
+        Home <span class="mx-1">›</span> CRM <span class="mx-1">›</span>
+        <span class="text-gray-400">Accounts</span>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-lg shadow p-6">
+
+      <!-- Card Header -->
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-lg font-medium">Accounts</h2>
+        <div class="flex gap-4 text-gray-400">
+          <i class="fa-solid fa-minus cursor-pointer"></i>
+          <i class="fa-solid fa-expand cursor-pointer"></i>
+          <i class="fa-solid fa-xmark cursor-pointer"></i>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex justify-between items-center mb-4 text-sm">
+        <div class="flex items-center gap-2">
+          <span>Show</span>
+          <select class="border-b border-gray-400 outline-none">
+            <option selected>10</option>
+            <option>25</option>
+            <option>50</option>
+          </select>
+          <span>entries</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span>Search:</span>
+          <input type="text"
+            class="border-b border-gray-400 outline-none px-1"
+            />
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b">
+              <th class="text-left py-3">
+                Account Name
+                <i class="fa-solid fa-caret-up ml-1 text-xs"></i>
+              </th>
+              <th class="text-left py-3">Owner</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr class="bg-gray-50">
+              <td colspan="2" class="py-6 text-center text-gray-400">
+                No data available in table
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex justify-between items-center mt-6 text-sm text-gray-600">
+        <div>Showing 0 to 0 of 0 entries</div>
+        <div class="flex">
+          <button class="border px-4 py-2 rounded-l text-gray-400">
+            Previous
+          </button>
+          <button class="border px-4 py-2 rounded-r text-gray-400">
+            Next
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

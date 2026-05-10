@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC CRM</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    .hide-auth {
+      display: none !important;
+    }
+  </style>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- ================= NAVBAR ================= -->
+<header class="w-full bg-white/90 backdrop-blur border-b border-orange-100 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="text-2xl font-extrabold tracking-wide">
+      <span class="text-orange-500">PC</span>
+      <span class="text-gray-900">CRM</span>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:block">
+      <ul class="flex items-center gap-8 text-gray-700 font-medium">
+        <li><a href="index.html" class="hover:text-orange-500 transition">Home</a></li>
+        <li><a href="#" class="hover:text-orange-500 transition">Features</a></li>
+        <li><a href="pricing.html" class="hover:text-orange-500 transition">Pricing</a></li>
+        
+        <!-- User button - hidden by default -->
+        <li id="userBtn" class="hide-auth">
+          <a href="dashboard.html" class="text-orange-700 ">User</a>
+        </li>
+
+        <li class="h-6 w-px bg-gray-300" id="navDivider"></li>
+        <li id="loginBtn"><a href="login.html" class="hover:text-orange-500 transition">Log in</a></li>
+        <li id="signupBtn">
+          <a href="signup.html"
+             class="px-5 py-2 rounded-full bg-orange-500 text-white font-semibold
+                    hover:bg-orange-600 transition shadow-sm">
+            Sign Up
+          </a>
+        </li>
+        <!-- logout button here -->
+        <li id="logoutBtn" class="hide-auth">
+          <button onclick="logout()"
+             class="px-5 py-2 rounded-full bg-gray-500 text-white font-semibold
+                    hover:bg-gray-600 transition shadow-sm">
+            Logout
+          </button>
+        </li>
+      </ul>
+    </nav>
+    
+
+    <!-- Hamburger (Mobile Only) -->
+   <button onclick="toggleSidebar()" 
+        class="md:hidden text-2xl text-gray-700">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-orange-100">
+    <ul class="flex flex-col px-6 py-4 gap-4 text-gray-700 font-medium">
+      <li><a href="index.html" class="hover:text-orange-500">Home</a></li>
+      <li><a href="#" class="hover:text-orange-500">Features</a></li>
+      <li><a href="pricing.html" class="hover:text-orange-500">Pricing</a></li>
+      
+      <!-- Mobile User button - hidden by default -->
+      <li id="mobileUserBtn" class="hide-auth">
+        <a href="dashboard.html" class="hover:text-orange-500">User</a>
+      </li>
+
+      <li class="border-t pt-4" id="mobileLoginBtn">
+        <a href="login.html" class="hover:text-orange-500">Log out</a>
+      </li>
+
+
+      <li id="mobileLogoutBtn" class="hide-auth">
+        <button onclick="logout()"
+           class="w-full px-5 py-2 rounded-full bg-gray-500 text-white font-semibold
+                  hover:bg-gray-600 transition shadow-sm">
+          Logout
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+
+
+<div class="flex">
+
+  <!-- ================= SIDEBAR ================= -->
+  <!-- 20rem -->
+<aside id="sidebar"
+  class="fixed lg:static z-40 w-72 bg-white border-r border-gray-200
+         min-h-screen transform -translate-x-full lg:translate-x-0
+         transition-transform duration-300">
+
+
+  <!-- Sidebar -->
+
+
+
+
+
+    <div class="p-6 text-xl font-bold text-orange-600">
+      PC CRM
+    </div>
+
+    <nav class="px-4 text-gray-700 space-y-1">
+
+      <!-- Dashboard -->
+      <div>
+       <button
+  onclick="showOverview(); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg">
+  <span class="flex items-center gap-3">
+    <i class="fa-solid fa-chart-line"></i> Dashboard
+  </span>
+  <i class="fa-solid fa-chevron-down text-sm"></i>
+</button>
+
+
+        <!-- OPEN BY DEFAULT -->
+        <div id="dashboardMenu" class="submenu ml-6 mt-2">
+          <a href="dashboard.html"
+            class="block p-2 rounded-md bg-orange-100 text-orange-700 font-medium">
+            Overview
+          </a>
+        </div>
+      </div>
+
+      <!-- Users & Roles -->
+      <div>
+        <button
+ 
+  onclick="toggleMenu('usersMenu','showUsersForm'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+          <span class="flex items-center gap-3">
+            <i class="fa-solid fa-users"></i> Users & Roles
+          </span>
+          <i class="fa-solid fa-chevron-down text-sm"></i>
+        </button>
+
+        <div id="usersMenu" class="submenu ml-6 mt-2 hidden text-sm">
+          <a href="javascript:void(0)"
+   onclick="showUsersForm()"
+   class="block p-2 rounded-md hover:bg-orange-50">
+   Users Form
+</a>
+
+          <a href="javascript:void(0)"
+   onclick="showRolesForm()"
+   class="block p-2 rounded-md hover:bg-orange-50">
+   Roles Form
+</a>
+
+        </div>
+      </div>
+
+      <!-- Leads -->
+      <div>
+  <button
+  onclick="toggleMenu('leadsMenu','showLeadForm'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+
+          <span class="flex items-center gap-3">
+            <i class="fa-solid fa-chart-simple"></i> Leads
+          </span>
+          <i class="fa-solid fa-chevron-down text-sm"></i>
+        </button>
+
+        <div id="leadsMenu" class="submenu ml-6 mt-2 hidden text-sm">
+          <button onclick="showLeadForm()"
+  class="flex items-center gap-3 w-full px-4 py-2 rounded-lg hover:bg-orange-100">
+  <i class="fa-solid fa-user-plus"></i>
+  Add / Edit Lead
+</button>
+
+        </div>
+      </div>
+
+      <!-- Customers -->
+      <div>
+       <button
+  onclick="toggleMenu('customersMenu','showCustomerForm'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+
+          <span class="flex items-center gap-3">
+            <i class="fa-solid fa-user-check"></i> Customers
+          </span>
+          <i class="fa-solid fa-chevron-down text-sm"></i>
+        </button>
+
+        <div id="customersMenu" class="submenu ml-6 mt-2 hidden text-sm">
+         <button onclick="showCustomerForm()"
+  class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-orange-100">
+  <i class="fa-solid fa-user"></i>
+  Add / Edit Customer
+</button>
+
+        </div>
+      </div>
+
+      <!-- Users & Roles -->
+    <!-- Deals (Sales) -->
+<div>
+  <button
+  onclick="toggleMenu('dealsMenu','showDealForm'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+    <span class="flex items-center gap-3">
+      <i class="fa-solid fa-briefcase"></i> Deals (Sales)
+    </span>
+    <i class="fa-solid fa-chevron-down text-sm"></i>
+  </button>
+
+  <div id="dealsMenu" class="submenu ml-6 mt-2 hidden text-sm">
+    <button
+      onclick="showDealForm()"
+      class="block w-full text-left p-2 rounded-md hover:bg-orange-50">
+      Add / Edit Deal
+    </button>
+  </div>
+</div>
+
+      
+      <!-- Tasks & Activities -->
+<div>
+ <button
+  onclick="toggleMenu('tasksMenu','showTaskForm'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+
+    <span class="flex items-center gap-3">
+      <i class="fa-solid fa-tasks"></i> Tasks & Activities
+    </span>
+    <i class="fa-solid fa-chevron-down text-sm"></i>
+  </button>
+
+  <div id="tasksMenu" class="submenu ml-6 mt-2 hidden text-sm">
+    <button
+      onclick="showTaskForm()"
+      class="block w-full text-left p-2 rounded-md hover:bg-orange-50">
+      Task Form
+    </button>
+  </div>
+</div>
+
+
+      <!-- Users & Roles -->
+      <!-- Communication -->
+<div>
+ <button
+  onclick="toggleMenu('communicationMenu','showCommunicationForm'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+
+    <span class="flex items-center gap-3">
+      <i class="fa-solid fa-comment-dots"></i> Communication
+    </span>
+    <i class="fa-solid fa-chevron-down text-sm"></i>
+  </button>
+
+  <div id="communicationMenu" class="submenu ml-6 mt-2 hidden text-sm">
+    <button
+      onclick="showCommunicationForm()"
+      class="block w-full text-left p-2 rounded-md hover:bg-orange-50">
+      Email / Call / Meeting Form
+    </button>
+  </div>
+</div>
+
+
+
+
+      <!-- Users & Roles -->
+      <div>
+        <button
+  onclick="toggleMenu('supportMenu','showSupportTicketForm'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+          <span class="flex items-center gap-3">
+            <i class="fa-solid fa-headset"></i> Support Tickets
+          </span>
+          <i class="fa-solid fa-chevron-down text-sm"></i>
+        </button>
+
+        <div id="supportMenu" class="submenu ml-6 mt-2 hidden text-sm">
+         <button
+  onclick="showSupportTicketForm()"
+  class="block w-full text-left p-2 rounded-md hover:bg-orange-50">
+  Ticket Form
+</button>
+
+          
+        </div>
+      </div>
+
+      <!-- Reports -->
+     <!-- Reports -->
+<div>
+  <button
+  onclick="toggleMenu('reportsMenu','showReportFilters'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+
+    <span class="flex items-center gap-3">
+      <i class="fa-solid fa-filter"></i> Reports
+    </span>
+    <i class="fa-solid fa-chevron-down text-sm"></i>
+  </button>
+
+  <div id="reportsMenu" class="submenu ml-6 mt-2 hidden text-sm">
+    <button
+      onclick="showReportFilters()"
+      class="block w-full text-left p-2 rounded-md hover:bg-orange-50">
+      Reporting Filters
+    </button>
+  </div>
+</div>
+
+
+      <!-- Settings -->
+     <!-- Settings -->
+<div>
+  <button
+  onclick="toggleMenu('settingsMenu','showCompanyProfile'); setActiveMenu(this)"
+  class="menu-btn w-full flex items-center justify-between p-3 rounded-lg hover:bg-orange-50">
+
+
+    <span class="flex items-center gap-3">
+      <i class="fa-solid fa-gear"></i> Settings
+    </span>
+    <i class="fa-solid fa-chevron-down text-sm"></i>
+  </button>
+
+  <div id="settingsMenu" class="submenu ml-6 mt-2 hidden text-sm">
+    <button
+      onclick="showCompanyProfile()"
+      class="block w-full text-left p-2 rounded-md hover:bg-orange-50">
+      Company Profile
+    </button>
+
+    <button
+      onclick="showCustomFields()"
+      class="block w-full text-left p-2 rounded-md hover:bg-orange-50">
+      Custom Fields
+    </button>
+  </div>
+</div>
+
+
+    </nav>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+
+
+
+  <!-- ================= OVERVIEW ================= -->
+  <section id="overviewSection" class="space-y-8">
+
+    <!-- Page Title -->
+    <div>
+      <h2 class="text-2xl font-bold">Overview</h2>
+      <p class="text-sm text-gray-500">CRM performance summary</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-500">Total Leads</p>
+            <h2 id="totalLeads" class="text-3xl font-bold mt-1">0</h2>
+          </div>
+          <i class="fa-solid fa-users text-orange-500 text-3xl"></i>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-500">Total Customers</p>
+            <h2 id="totalCustomers" class="text-3xl font-bold mt-1">0</h2>
+          </div>
+          <i class="fa-solid fa-user-check text-green-500 text-3xl"></i>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-500">Open Deals</p>
+            <h2 id="openDeals" class="text-3xl font-bold mt-1">0</h2>
+          </div>
+          <i class="fa-solid fa-briefcase text-blue-500 text-3xl"></i>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-500">Revenue</p>
+           <h2 id="revenue" class="text-3xl font-bold mt-1">₹0</h2>
+          </div>
+          <i class="fa-solid fa-indian-rupee-sign text-purple-500 text-3xl"></i>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-500">Tasks Due</p>
+            <h2 class="text-3xl font-bold mt-1">9</h2>
+          </div>
+          <i class="fa-solid fa-list-check text-red-500 text-3xl"></i>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Recent Activities -->
+    <section class="bg-white rounded-xl shadow p-6">
+      <h3 class="text-xl font-semibold mb-4">Recent Activities</h3>
+
+      <ul class="space-y-4 text-sm">
+        <li class="flex gap-4">
+          <span class="w-2 h-2 bg-orange-500 rounded-full mt-2"></span>
+          Rahul Sharma added as a new lead
+          <span class="text-gray-400 ml-auto">10 mins ago</span>
+        </li>
+
+        <li class="flex gap-4">
+          <span class="w-2 h-2 bg-green-500 rounded-full mt-2"></span>
+          Deal closed with ABC Pvt Ltd
+          <span class="text-gray-400 ml-auto">1 hour ago</span>
+        </li>
+
+        <li class="flex gap-4">
+          <span class="w-2 h-2 bg-blue-500 rounded-full mt-2"></span>
+          Follow-up task created for Neha Verma
+          <span class="text-gray-400 ml-auto">Today</span>
+        </li>
+      </ul>
+    </section>
+
+  </section>
+
+
+
+
+ <section id="usersFormSection" class="hidden bg-white rounded-xl shadow p-8 mt-8">
+
+  <h2 class="text-xl font-bold mb-6">Create / Update User</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <input
+  id="userName"
+  name="userName"
+  type="text"
+  placeholder="Full Name"
+  required
+  minlength="3"
+  autocomplete="name"
+  class="border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none"
+/>
+
+    <input
+      id="userEmail"
+      type="email"
+      placeholder="Email"
+      required
+      class="border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+
+   
+<input
+  id="userPhone"
+  type="text"
+  placeholder="Phone"
+  maxlength="10"
+  inputmode="numeric"
+  required
+  class="border border-gray-300 rounded-lg px-4 py-3"
+  oninput="onlyDigits(this)"
+  onkeydown="blockInvalidKeys(event)"
+/>
+<!-- edit end -->
+
+    <input
+      id="userPassword"
+      type="password"
+      placeholder="Password"
+      class="border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+
+    <select
+      id="userStatus"
+      class="border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+
+  </div>
+
+  <div class="flex justify-end gap-4 mt-8">
+    <button class="px-6 py-3 border rounded-lg">Cancel</button>
+
+    <!-- IMPORTANT -->
+    <button
+      onclick="saveUser()"
+      class="px-6 py-3 bg-orange-500 text-white rounded-lg">
+      Save User
+    </button>
+  </div>
+
+</section>
+
+
+
+<!-- ================= ROLES FORM ================= -->
+<section id="rolesFormSection"
+  class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mt-8 max-w-4xl">
+
+  <!-- Header -->
+  <div class="mb-8">
+    <h2 class="text-2xl font-semibold text-gray-800">Create Role</h2>
+    <p class="text-sm text-gray-500 mt-1">
+      Define a role and its responsibilities for system users
+    </p>
+  </div>
+
+  <!-- Form -->
+  <div class="space-y-6">
+
+    <!-- Role Name -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Role Name <span class="text-red-500">*</span>
+      </label>
+      <input
+        id="roleName"
+        type="text"
+        placeholder="e.g. Sales Manager"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+    </div>
+
+    <!-- Description -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Description
+      </label>
+      <textarea
+        id="roleDescription"
+        placeholder="Describe responsibilities, access level, and scope..."
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 h-28
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none resize-none"></textarea>
+    </div>
+
+    <!-- Permissions -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-3">
+        Permissions
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-orange-50">
+          <input type="checkbox" value="users" class="accent-orange-500">
+          <span class="text-sm text-gray-700">Manage Users</span>
+        </label>
+
+        <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-orange-50">
+          <input type="checkbox" value="roles" class="accent-orange-500">
+          <span class="text-sm text-gray-700">Manage Roles</span>
+        </label>
+
+        <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-orange-50">
+          <input type="checkbox" value="leads" class="accent-orange-500">
+          <span class="text-sm text-gray-700">Manage Leads</span>
+        </label>
+
+        <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-orange-50">
+          <input type="checkbox" value="customers" class="accent-orange-500">
+          <span class="text-sm text-gray-700">Manage Customers</span>
+        </label>
+
+      </div>
+
+      <p class="text-xs text-gray-400 mt-2">
+        Select permissions assigned to this role
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-4 mt-10 border-t pt-6">
+
+    <button
+      type="button"
+      class="px-6 py-2.5 rounded-lg border border-gray-300 text-gray-700
+             hover:bg-gray-100 transition">
+      Cancel
+    </button>
+
+    <button
+      type="button"
+      onclick="saveRole()"
+      class="px-6 py-2.5 rounded-lg bg-orange-500 text-white font-medium
+             hover:bg-orange-600 transition shadow-sm">
+      Save Role
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- ================= LEAD FORM ================= -->
+<section id="leadFormSection"
+  class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mt-8 max-w-6xl">
+
+  <!-- Header -->
+  <div class="flex items-center gap-3 mb-8">
+    <span class="p-2 bg-orange-100 text-orange-600 rounded-lg">
+      <i class="fa-solid fa-address-card"></i>
+    </span>
+    <div>
+      <h2 class="text-2xl font-semibold text-gray-800">Lead Information</h2>
+      <p class="text-sm text-gray-500">Add or update lead details</p>
+    </div>
+  </div>
+
+  <!-- Form Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- First Name -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        First Name <span class="text-red-500">*</span>
+      </label>
+      <input id="leadFirstName" type="text" required
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+    </div>
+
+    <!-- Last Name -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+      <input id="leadLastName" type="text" required
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Email<span class="text-red-500">*</span></label>
+      <input id="leadEmail" type="email" required
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+    </div>
+
+    <!-- Phone -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+      <input 
+  id="leadPhone"
+  type="text"
+  maxlength="10"
+  inputmode="numeric"
+  onkeydown="blockInvalidKeys(event)"
+  oninput="cleanPhone(this)"
+  class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none"
+/>
+
+    </div>
+
+    <!-- Company -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Company</label>
+      <input id="leadCompany" type="text"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+    </div>
+
+    <!-- Source -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Source</label>
+      <select id="leadSource"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+        <option>Website</option>
+        <option>Referral</option>
+        <option>Advertisement</option>
+        <option>Social Media</option>
+      </select>
+    </div>
+
+    <!-- Status -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+      <select id="leadStatus"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+        <option>New</option>
+        <option>Contacted</option>
+        <option>Qualified</option>
+        <option>Lost</option>
+      </select>
+    </div>
+
+    <!-- Lead Score -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Lead Score</label>
+      <input id="leadScore" type="number"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+    </div>
+
+    <!-- Assigned To -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Assigned To</label>
+      <select id="leadAssignedTo"
+  class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+  <option value="">Select Role</option>
+</select>
+
+    </div>
+
+  </div>
+
+  <!-- Notes -->
+  <div class="mt-6">
+    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+    <textarea id="leadNotes"
+      class="w-full border border-gray-300 rounded-lg px-4 py-3 h-28 focus:ring-2 focus:ring-orange-500 outline-none resize-none"
+      placeholder="Additional notes about this lead..."></textarea>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-4 mt-10 border-t pt-6">
+
+    <button type="button"
+      class="px-6 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 transition">
+      Cancel
+    </button>
+
+    <button type="button"
+      onclick="saveLead()"
+      class="px-6 py-2.5 rounded-lg bg-orange-500 text-white font-medium hover:bg-orange-600 transition shadow-sm">
+      Save Lead
+    </button>
+
+  </div>
+
+</section>
+
+<section id="customerFormSection"
+  class="hidden bg-white rounded-xl shadow p-8">
+
+  <!-- Header -->
+  <div class="flex items-center gap-3 mb-8">
+    <span class="bg-orange-100 text-orange-600 p-3 rounded-lg">
+      <i class="fa-solid fa-building"></i>
+    </span>
+    <h2 class="text-xl font-semibold text-gray-800">
+      Customer Information
+    </h2>
+  </div>
+
+  <!-- Form Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Customer Name
+      </label>
+      <input id="customerName" type="text"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none"
+        placeholder="Enter customer name">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Email
+      </label>
+      <input id="customerEmail" type="email"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none"
+        placeholder="Enter email">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Phone
+      </label>
+      <input 
+  id="customerPhone"
+  type="text"
+  maxlength="10"
+  inputmode="numeric"
+  onkeydown="blockInvalidKeys(event)"
+  oninput="cleanPhone(this)"
+  class="w-full rounded-lg border border-gray-300 px-3 py-2
+         focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none"
+  placeholder="Enter phone number">
+
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Company
+      </label>
+      <input id="customerCompany" type="text"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none"
+        placeholder="Company name">
+    </div>
+
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Address
+      </label>
+      <textarea id="customerAddress"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2 h-24
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none"
+        placeholder="Street, area, landmark"></textarea>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        City
+      </label>
+      <input id="customerCity" type="text"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        State
+      </label>
+      <input id="customerState" type="text"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Country
+      </label>
+      <select id="customerCountry"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+        <option>India</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Industry
+      </label>
+      <select id="customerIndustry"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+        <option>IT Services</option>
+        <option>Manufacturing</option>
+        <option>Finance</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Assigned To
+      </label>
+      <select id="customerAssignedTo"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+        <option>Admin</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="flex justify-end gap-4 mt-8 border-t pt-6">
+    <button
+      class="px-6 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
+      Cancel
+    </button>
+
+    <!-- ONLY CHANGE: onclick -->
+    <button
+      onclick="saveCustomer()"
+      class="px-6 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600">
+      Save Customer
+    </button>
+  </div>
+
+</section>
+
+
+<section id="dealFormSection"
+  class="hidden bg-white rounded-xl shadow p-8 mt-8">
+
+  <!-- Header -->
+  <div class="flex items-center gap-3 mb-8">
+    <span class="bg-orange-100 text-orange-600 p-2 rounded-lg">
+      <i class="fa-solid fa-handshake"></i>
+    </span>
+    <h2 class="text-xl font-semibold">Deal Details</h2>
+  </div>
+
+  <!-- Form Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+    <!-- Deal Name -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Deal Name <span class="text-red-500">*</span>
+      </label>
+      <input type="text" id="dealName"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+    </div>
+
+    <!-- Customer -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Customer <span class="text-red-500">*</span>
+      </label>
+      <select id="dealCustomer"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+        <option value="">Select Customer</option>
+        <option>ABC Pvt Ltd</option>
+        <option>XYZ Corp</option>
+      </select>
+    </div>
+
+    <!-- Deal Stage -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Deal Stage
+      </label>
+      <select id="dealStage"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+        <option>Prospecting</option>
+        <option>Negotiation</option>
+        <option>Closed Won</option>
+        <option>Closed Lost</option>
+      </select>
+    </div>
+
+    <!-- Deal Value -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Deal Value
+      </label>
+      <input type="number" id="dealValue"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+    </div>
+
+    <!-- Assigned To -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Assigned To
+      </label>
+      <select id="dealAssignedTo"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+        <option value="">Select User</option>
+      </select>
+    </div>
+
+    <!-- Notes -->
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Notes
+      </label>
+      <textarea id="dealNotes" rows="4"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2
+               focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none"></textarea>
+    </div>
+
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="flex justify-end gap-4 mt-10 border-t pt-6">
+    <button type="button" class="px-6 py-2 border rounded-lg hover:bg-gray-50">
+      Cancel
+    </button>
+    <button type="button" onclick="saveDeal()"
+      class="px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+      Save Deal
+    </button>
+  </div>
+
+</section>
+
+
+
+<!-- ================= TASK FORM ================= -->
+<section id="taskFormSection"
+  class="hidden bg-white rounded-2xl shadow border border-gray-200 p-8 mt-8 max-w-6xl">
+
+  <!-- Header -->
+  <div class="mb-8">
+    <h2 class="text-2xl font-semibold text-gray-800">Task Details</h2>
+    <hr class="mt-4">
+  </div>
+
+  <!-- Form Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+    <!-- Title -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Title
+      </label>
+      <input id="taskTitle" type="text" placeholder="Task title"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+    </div>
+
+    <!-- Assigned To -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Assigned To
+      </label>
+      <select id="taskAssignedTo"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+        <option>Select User</option>
+        <option>Admin</option>
+        <option>Sales Executive</option>
+      </select>
+    </div>
+
+    <!-- Description -->
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Description
+      </label>
+      <textarea id="taskDescription" rows="4" placeholder="Task description"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none resize-none"></textarea>
+    </div>
+
+    <!-- Related Type -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Related Type
+      </label>
+      <select id="taskRelatedType"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+        <option>Select Type</option>
+        <option>Lead</option>
+        <option>Customer</option>
+        <option>Deal</option>
+      </select>
+    </div>
+
+    <!-- Related ID -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Related ID
+      </label>
+      <input id="taskRelatedId" type="text" placeholder="Reference ID"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+    </div>
+
+    <!-- Priority -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Priority
+      </label>
+      <select id="taskPriority"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+    </div>
+
+    <!-- Status -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Status
+      </label>
+      <select id="taskStatus"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3
+               focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="flex justify-end gap-4 mt-10 border-t pt-6">
+    <button
+      class="px-6 py-2.5 border border-gray-300 rounded-lg hover:bg-gray-50">
+      Cancel
+    </button>
+    <button type="button" onclick="saveTask()" class="px-6 py-2.5 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+  Save Task
+</button>
+  </div>
+
+</section>
+
+<!-- ================= COMMUNICATION FORM ================= -->
+<section id="communicationFormSection" class="hidden bg-white rounded-2xl shadow border border-gray-200 p-8 mt-8 max-w-6xl">
+
+  <h2 class="text-2xl font-semibold text-gray-800 mb-6">
+    Communication Details
+  </h2>
+  <hr class="mb-6">
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Communication Type -->
+    <div>
+      <label class="block text-sm font-medium mb-1">Communication Type</label>
+      <select id="commType" class="w-full border rounded-lg px-4 py-3 bg-white focus:ring-2 focus:ring-orange-500">
+        <option>Email</option>
+        <option>Call</option>
+        <option>Meeting</option>
+      </select>
+    </div>
+
+    <!-- Related To -->
+    <div>
+      <label class="block text-sm font-medium mb-1">Related To</label>
+      <select id="commRelatedType" class="w-full border rounded-lg px-4 py-3 bg-white focus:ring-2 focus:ring-orange-500">
+        <option>Lead</option>
+        <option>Customer</option>
+        <option>Deal</option>
+      </select>
+    </div>
+
+    <!-- Reference ID -->
+    <div>
+      <label class="block text-sm font-medium mb-1">Reference ID</label>
+      <input id="commReferenceId" type="text" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+    </div>
+
+    <!-- Subject -->
+    <div>
+      <label class="block text-sm font-medium mb-1">Subject</label>
+      <input id="commSubject" type="text" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+    </div>
+
+    <!-- Message -->
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium mb-1">Message / Notes</label>
+      <textarea id="commMessage" rows="5" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500"></textarea>
+    </div>
+
+    <!-- Created By -->
+    <div>
+      <label class="block text-sm font-medium mb-1">Created By</label>
+      <select id="commCreatedBy" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+        <option>Admin</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="flex justify-end gap-4 mt-8 border-t pt-6">
+    <button class="px-6 py-2 border rounded-lg">Cancel</button>
+    <button onclick="saveCommunication()" class="px-6 py-2 bg-orange-500 text-white rounded-lg">
+      Save Communication
+    </button>
+  </div>
+
+</section>
+
+
+<!-- SUPPORT TICKET SECTION -->
+<section id="supportTicketSection" class="hidden p-8 bg-gray-100 min-h-screen">
+
+  <div class="bg-white rounded-2xl shadow-lg p-10 max-w-5xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <h2 class="text-xl font-semibold text-gray-800">Ticket Details</h2>
+      <p class="text-sm text-gray-500 mt-1">
+        Create or update a customer support ticket
+      </p>
+    </div>
+
+    <!-- FORM -->
+    <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Ticket Number -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Ticket Number</label>
+        <input id="ticketNumber" type="text" placeholder="TCK-000123"
+          class="w-full px-4 py-3 border rounded-lg" />
+      </div>
+
+      <!-- Customer -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Customer</label>
+        <select id="ticketCustomer" class="w-full px-4 py-3 border rounded-lg">
+          <option value="">Select Customer</option>
+          <option>ABC Pvt Ltd</option>
+          <option>XYZ Solutions</option>
+          <option>Global Tech</option>
+        </select>
+      </div>
+
+      <!-- Subject -->
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium mb-2">Subject</label>
+        <input id="ticketSubject" type="text"
+          placeholder="Brief ticket subject"
+          class="w-full px-4 py-3 border rounded-lg" />
+      </div>
+
+      <!-- Description -->
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium mb-2">Description</label>
+        <textarea id="ticketDescription" rows="5"
+          class="w-full px-4 py-3 border rounded-lg"></textarea>
+      </div>
+
+      <!-- Priority -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Priority</label>
+        <select id="ticketPriority" class="w-full px-4 py-3 border rounded-lg">
+          <option>Low</option>
+          <option selected>Medium</option>
+          <option>High</option>
+          <option>Urgent</option>
+        </select>
+      </div>
+
+      <!-- Status -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Status</label>
+        <select id="ticketStatus" class="w-full px-4 py-3 border rounded-lg">
+          <option>Open</option>
+          <option>In Progress</option>
+          <option>Resolved</option>
+          <option>Closed</option>
+        </select>
+      </div>
+
+      <!-- Assigned To (ROLES) -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Assigned To</label>
+        <select id="ticketAssignedTo"
+          class="w-full px-4 py-3 border rounded-lg">
+          <option value="">Select Role</option>
+        </select>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="md:col-span-2 flex justify-end gap-4 pt-8 border-t">
+        <button type="reset"
+          class="px-6 py-2 border rounded-lg text-gray-600">
+          Cancel
+        </button>
+
+        <button type="submit" onclick="saveTicket(event)"
+          class="px-6 py-2 bg-orange-500 text-white rounded-lg">
+          Save Ticket
+        </button>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+
+
+<!-- ================= REPORT FILTERS SECTION ================= -->
+<section
+  id="reportFiltersSection"
+  class="hidden bg-gray-100 min-h-screen"
+>
+
+  
+
+  <!-- Content -->
+  <div class="flex min-h-screen">
+
+    <!-- LEFT FILTER PANEL -->
+    <aside class="w-72 bg-white border-r p-6 space-y-6">
+
+      <div class="flex items-center gap-2 text-orange-500 font-semibold">
+        <i class="fa-solid fa-filter"></i>
+        Filters
+      </div>
+
+      <!-- Date From -->
+      <div>
+        <label class="text-sm text-gray-600 block mb-1">Date From</label>
+        <input
+          type="date"
+          class="w-full border rounded-lg px-3 py-2 text-sm"
+        />
+      </div>
+
+      <!-- Date To -->
+      <div>
+        <label class="text-sm text-gray-600 block mb-1">Date To</label>
+        <input
+          type="date"
+          class="w-full border rounded-lg px-3 py-2 text-sm"
+        />
+      </div>
+
+      <!-- User -->
+      <div>
+        <label class="text-sm text-gray-600 block mb-1">User</label>
+        <select class="w-full border rounded-lg px-3 py-2 text-sm">
+          <option>All Users</option>
+        </select>
+      </div>
+
+      <!-- Status -->
+      <div>
+        <label class="text-sm text-gray-600 block mb-1">Status</label>
+        <select class="w-full border rounded-lg px-3 py-2 text-sm">
+          <option>All Status</option>
+        </select>
+      </div>
+
+      <!-- Type -->
+      <div>
+        <label class="text-sm text-gray-600 block mb-1">Type</label>
+        <select class="w-full border rounded-lg px-3 py-2 text-sm">
+          <option>All Types</option>
+        </select>
+      </div>
+
+      <!-- Buttons -->
+      <div class="space-y-3 pt-4">
+       <button
+  onclick="showReportFilters()"
+  class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-orange-50">
+  <i class="fa-solid fa-file-lines"></i> Reporting Filters
+</button>
+
+
+        <button
+          class="w-full border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-50"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT CONTENT -->
+    <main class="flex-1 p-8">
+
+      <div class="bg-white rounded-xl shadow p-6 max-w-4xl">
+        <h2 class="text-lg font-semibold mb-2">
+          Filtered Results
+        </h2>
+        <p class="text-sm text-gray-500">
+          Data table / cards / list will load here based on selected filters.
+        </p>
+      </div>
+
+    </main>
+  </div>
+</section>
+
+
+
+
+
+
+<section id="companyProfileSection"
+  class="hidden bg-white rounded-2xl shadow border border-gray-200 p-8 mt-8 max-w-6xl">
+
+  <h2 class="text-2xl font-semibold mb-6">Company Profile</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Company Name</label>
+      <input
+        id="companyName"
+        type="text"
+        class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Company Logo</label>
+      <input
+  id="companyLogo"
+  type="file"
+  accept="image/png, image/jpeg, image/jpg, image/webp"
+  class="w-full border rounded-lg px-4 py-2">
+
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Email</label>
+      <input
+        id="companyEmail"
+        type="email"
+        class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Phone</label>
+      <input
+  id="companyPhone"
+  type="text"
+  maxlength="10"
+  inputmode="numeric"
+  onkeydown="blockInvalidKeys(event)"
+  oninput="cleanPhone(this)"
+  class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500"
+  placeholder="Enter phone number">
+
+    </div>
+
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium mb-1">Address</label>
+      <textarea
+        id="companyAddress"
+        rows="3"
+        class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500"></textarea>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Timezone</label>
+      <select
+        id="companyTimezone"
+        class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+        <option value="">Select Timezone</option>
+        <option>Asia/Kolkata</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="flex justify-end gap-4 mt-8">
+    <button class="px-6 py-2 border rounded-lg">Cancel</button>
+
+    <button
+      onclick="saveCompanyProfile()"
+      class="px-6 py-2 bg-orange-500 text-white rounded-lg">
+      Save Changes
+    </button>
+  </div>
+</section>
+
+
+<section id="customFieldsSection"
+  class="hidden bg-white rounded-2xl shadow border border-gray-200 p-8 mt-8 max-w-6xl">
+
+  <h2 class="text-2xl font-semibold mb-6">Custom Fields</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Module</label>
+      <select id="cfModule"
+        class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+        <option value="">Select Module</option>
+        <option>Lead</option>
+        <option>Customer</option>
+        <option>Deal</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Field Name</label>
+      <input id="cfFieldName" type="text"
+        class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Field Type</label>
+      <select id="cfFieldType"
+        class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+        <option>Text</option>
+        <option>Number</option>
+        <option>Date</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Is Required</label>
+      <select id="cfRequired"
+        class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500">
+        <option value="false">No</option>
+        <option value="true">Yes</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="flex justify-end gap-4 mt-8">
+    <button class="px-6 py-2 border rounded-lg">Cancel</button>
+    <button
+      onclick="saveCustomField()"
+      class="px-6 py-2 bg-orange-500 text-white rounded-lg">
+      Save Field
+    </button>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ORANGE SUCCESS POPUP -->
+<div
+  id="successPopup"
+  class="hidden fixed inset-0 bg-black/40 z-[9999] items-center justify-center"
+>
+  <div class="bg-white rounded-2xl shadow-2xl p-6 w-[380px] text-center border-t-4 border-orange-500">
+    
+    <!-- Icon -->
+    <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100">
+      <i class="fa-solid fa-check text-orange-500 text-xl"></i>
+    </div>
+
+    <!-- Title -->
+    <h3 class="text-lg font-semibold text-gray-800 mb-1">
+      Success
+    </h3>
+
+    <!-- Message -->
+    <p class="text-sm text-gray-600 mb-6">
+      Saved successfully
+    </p>
+
+    <!-- Button -->
+    <button
+      onclick="closeSuccessPopup()"
+      class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg transition"
+    >
+      OK
+    </button>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+  </main>
+
+</div>
+</div>
+
+<!-- ERROR POPUP -->
+<div id="errorPopup"
+     class="hidden fixed top-5 right-5 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+  <p></p>
+</div>
+
+<footer class="bg-[#1f1f1f] text-gray-300 pt-16 pb-10">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+
+        <!-- Left section -->
+        <div>
+            <div class="flex items-center gap-2">
+                <span class="text-3xl font-bold text-orange-600">PC CRM</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-7 h-7 text-orange-600" viewBox="0 0 16 16">
+                    <path d="M8 1.5A1.5 1.5 0 0 0 6.5 3v10A1.5 1.5 0 0 0 8 14.5h6A1.5 1.5 0 0 0 15.5 13V3A1.5 1.5 0 0 0 14 1.5H8z"/>
+                </svg>
+            </div>
+
+            <p class="mt-6 leading-relaxed">
+                Transform your memories into stunning digital flipbooks.
+                Professional templates, easy-to-use interface, and beautiful
+                results that will last forever.
+            </p>
+
+            <!-- Social icons -->
+            <div class="flex items-center gap-5 mt-6 text-xl">
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+            <h3 class="text-lg font-semibold text-white">Quick Links</h3>
+            <ul class="mt-6 space-y-3">
+                <li><a href="#" class="hover:text-white">Home</a></li>
+                <li><a href="#" class="hover:text-white">Demo</a></li>
+                <li><a href="#" class="hover:text-white">Pricing</a></li>
+                <li><a href="#" class="hover:text-white">About Us</a></li>
+                <li><a href="#" class="hover:text-white">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Account Links -->
+        <div>
+            <h3 class="text-lg font-semibold text-white">Account</h3>
+            <ul class="mt-6 space-y-3">
+                <li><a href="#" class="hover:text-white">Login</a></li>
+                <li><a href="#" class="hover:text-white">Sign Up</a></li>
+                <li><a href="#" class="hover:text-white">Forgot Password</a></li>
+                <li><a href="#" class="hover:text-white">Help & Support</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+
+        <p class="text-gray-400">
+            © 2025 FlipBook Studio. All rights reserved.
+        </p>
+
+        <div class="flex gap-6">
+            <a href="#" class="hover:text-white">Privacy Policy</a>
+            <a href="#" class="hover:text-white">Terms of Service</a>
+            <a href="#" class="hover:text-white">Cookie Policy</a>
+        </div>
+    </div>
+
+</footer>
+
+
+
+ 
+
+  
+
+  
+
+
+
+<script>
+  function showErrorPopup(message = "Something went wrong") {
+  const popup = document.getElementById("errorPopup");
+  popup.querySelector("p").innerText = message;
+
+  popup.classList.remove("hidden");
+
+  setTimeout(() => {
+    popup.classList.add("hidden");
+  }, 2500);
+}
+
+
+
+function closeSidebarIfMobile() {
+  if (window.innerWidth < 1024) {  // only mobile
+    document.getElementById("sidebar")
+      .classList.add("-translate-x-full");
+  }
+}
+
+// Add auto-close to ALL submenu links/buttons
+document.querySelectorAll(".submenu a, .submenu button")
+  .forEach(item => {
+    item.addEventListener("click", closeSidebarIfMobile);
+  });
+
+  function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("hidden");
+  }
+  function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  sidebar.classList.toggle("-translate-x-full");
+}
+
+function toggleMenu(menuId, defaultAction) {
+  const allMenus = document.querySelectorAll(".submenu");
+  const currentMenu = document.getElementById(menuId);
+
+  // Close other submenus
+  allMenus.forEach(menu => {
+    if (menu !== currentMenu) {
+      menu.classList.add("hidden");
+    }
+  });
+
+  // Toggle current submenu
+  const isHidden = currentMenu.classList.contains("hidden");
+  currentMenu.classList.toggle("hidden");
+
+  // 🔥 AUTO OPEN DEFAULT SECTION
+  if (isHidden && typeof window[defaultAction] === "function") {
+    window[defaultAction]();
+  }
+}
+
+
+function hideAllSections() {
+  const sections = [
+    "overviewSection",
+    "usersFormSection",
+    "rolesFormSection",
+    "leadFormSection",
+    "customerFormSection",
+    "dealFormSection",
+    "taskFormSection",
+    "communicationFormSection",
+    "companyProfileSection",
+    "customFieldsSection",
+    "supportTicketSection",
+    "reportFiltersSection",
+
+  ];
+
+  sections.forEach(id => {
+    document.getElementById(id)?.classList.add("hidden");
+  });
+}
+function showSupportTicketForm() {
+  hideAllSections();
+  document.getElementById("supportTicketSection")?.classList.remove("hidden");
+}
+
+
+/* ===============================
+   SHOW SECTIONS FUNCTIONS
+================================ */
+function showOverview() { hideAllSections(); document.getElementById("overviewSection")?.classList.remove("hidden"); }
+function showUsersForm() { hideAllSections(); document.getElementById("usersFormSection")?.classList.remove("hidden"); }
+function showRolesForm() { hideAllSections(); document.getElementById("rolesFormSection")?.classList.remove("hidden"); }
+function showLeadForm() { hideAllSections(); document.getElementById("leadFormSection")?.classList.remove("hidden"); }
+function showCustomerForm() { hideAllSections(); document.getElementById("customerFormSection")?.classList.remove("hidden"); }
+function showDealForm() { hideAllSections(); document.getElementById("dealFormSection")?.classList.remove("hidden"); }
+function showTaskForm() { hideAllSections(); document.getElementById("taskFormSection")?.classList.remove("hidden"); }
+function showCommunicationForm() { hideAllSections(); document.getElementById("communicationFormSection")?.classList.remove("hidden"); }
+function showReportFilters() { hideAllSections(); document.getElementById("reportFiltersSection")?.classList.remove("hidden");}
+function showCompanyProfile() { hideAllSections(); document.getElementById("companyProfileSection")?.classList.remove("hidden"); }
+function showCustomFields() { hideAllSections(); document.getElementById("customFieldsSection")?.classList.remove("hidden"); }
+
+/* ===============================
+   ACTIVE MENU HIGHLIGHT
+================================ */
+function setActiveMenu(menuId) {
+  document.querySelectorAll(".menu-item").forEach(item => {
+    item.classList.remove("active");
+  });
+  const menu = document.getElementById(menuId);
+  if (menu) menu.classList.add("active");
+}
+
+async function loadOverview() {
+  try {
+    const res = await fetch("http://localhost:5000/api/overview");
+    const result = await res.json();
+
+    if (result.success) {
+      const data = result.data;
+
+      document.getElementById("totalLeads").innerText = data.totalLeads;
+      document.getElementById("totalCustomers").innerText = data.totalCustomers;
+      document.getElementById("openDeals").innerText = data.openDeals;
+      document.getElementById("revenue").innerText =
+        "₹" + data.revenue.toLocaleString();
+    }
+  } catch (error) {
+    console.error("Overview load failed:", error);
+  }
+}
+
+loadOverview();
+
+/* ===============================
+   USERS
+================================ */
+window.saveUser = async function () {
+  try {
+    const name = document.getElementById("userName")?.value.trim();
+    const email = document.getElementById("userEmail")?.value.trim();
+    const phone = document.getElementById("userPhone")?.value.trim();
+    const password = document.getElementById("userPassword")?.value;
+    const status = document.getElementById("userStatus")?.value;
+
+
+
+       if (!name) {
+      showErrorPopup("Full name is required");
+      nameEl?.focus();
+      return;
+    }
+
+    if (!email) {
+      showErrorPopup("Email is required");
+      emailEl?.focus();
+      return;
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      showErrorPopup("Invalid email format");
+      emailEl?.focus();
+      return;
+    }
+
+    if (!phone) {
+      showErrorPopup("Phone number is required");
+      phoneEl?.focus();
+      return;
+    }
+   
+    const token = localStorage.getItem("token");
+
+    const res = await fetch("http://localhost:5000/api/users", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({ name, email, phone, password, status })
+    });
+
+    const data = await res.json();
+
+   
+    showSuccessPopup("User saved successfully", "usersFormSection");
+    loadUsersDropdown();
+
+    // Clear form
+    document.getElementById("userName").value = "";
+    document.getElementById("userEmail").value = "";
+    document.getElementById("userPhone").value = "";
+    document.getElementById("userPassword").value = "";
+    document.getElementById("userStatus").value = "active";
+
+  } catch (err) {
+    console.error(err);
+    showErrorPopup("❌ Server error (Users)");
+  }
+};
+
+/* ===============================
+   ROLES
+================================ */
+async function saveRole() {
+  const roleName = document.getElementById("roleName").value.trim();
+  const roleDescription = document.getElementById("roleDescription").value.trim();
+
+  const permissions = Array.from(
+    document.querySelectorAll('#rolesFormSection input[type="checkbox"]:checked')
+  ).map(cb => cb.value);
+
+  
+
+  try {
+    const res = await fetch("http://localhost:5000/api/roles", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        role_name: roleName,   // ✅ FIXED
+        description: roleDescription,
+        permissions
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showErrorPopup(data.message || "Failed to save role");
+      return;
+    }
+
+   showSuccessPopup("Role saved successfully", "rolesFormSection");
+
+
+    document.getElementById("roleName").value = "";
+    document.getElementById("roleDescription").value = "";
+    document
+      .querySelectorAll('#rolesFormSection input[type="checkbox"]')
+      .forEach(cb => cb.checked = false);
+
+  } catch (err) {
+    console.error(err);
+    showErrorPopup("❌ Server error");
+  }
+}
+/* ===============================
+   LEADS
+================================ */
+
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function showError(inputId, message) {
+  const input = document.getElementById(inputId);
+  input.classList.add("border-red-500");
+
+  let error = input.nextElementSibling;
+  if (!error || !error.classList.contains("error-text")) {
+    error = document.createElement("p");
+    error.className = "error-text text-red-500 text-xs mt-1";
+    input.after(error);
+  }
+  error.innerText = message;
+}
+
+function clearError(inputId) {
+  const input = document.getElementById(inputId);
+  input.classList.remove("border-red-500");
+
+  const error = input.nextElementSibling;
+  if (error && error.classList.contains("error-text")) {
+    error.remove();
+  }
+}
+
+function validateLeadForm() {
+  let isValid = true;
+
+  const firstName = document.getElementById("leadFirstName").value.trim();
+  const email = document.getElementById("leadEmail").value.trim();
+  const phone = document.getElementById("leadPhone").value.trim();
+  const leadScore = document.getElementById("leadScore").value;
+
+   // Clear old errors
+  ["leadFirstName", "leadEmail", "leadPhone", "leadScore"].forEach(clearError);
+
+  // ✅ First Name (required)
+  if (!firstName || firstName.length < 2) {
+    showError("leadFirstName", "First name is required");
+    isValid = false;
+  }
+
+  // ✅ Email (required)
+  if (!email) {
+    showError("leadEmail", "Email is required");
+    isValid = false;
+  } else if (!isValidEmail(email)) {
+    showError("leadEmail", "Enter a valid email address");
+    isValid = false;
+  }
+
+  // ✅ Phone (required)
+  if (!phone) {
+    showError("leadPhone", "Phone number is required");
+    isValid = false;
+  } else if (!/^\d{10}$/.test(phone)) {
+    showError("leadPhone", "Phone number must be 10 digits");
+    isValid = false;
+  }
+
+  // Optional: Lead score
+  if (leadScore && Number(leadScore) < 0) {
+    showError("leadScore", "Lead score must be 0 or higher");
+    isValid = false;
+  }
+
+  return isValid;
+}
+
+
+window.saveLead = async function () {
+  try {
+
+    if (!validateLeadForm()) return;
+
+    const first_name = document.getElementById("leadFirstName")?.value.trim();
+    const last_name = document.getElementById("leadLastName")?.value.trim();
+    const email = document.getElementById("leadEmail")?.value.trim();
+    const phone = document.getElementById("leadPhone")?.value.trim();
+    const company = document.getElementById("leadCompany")?.value.trim();
+    const source = document.getElementById("leadSource")?.value;
+    const status = document.getElementById("leadStatus")?.value;
+    const lead_score = document.getElementById("leadScore")?.value;
+    const assigned_to = document.getElementById("leadAssignedTo")?.value;
+    const notes = document.getElementById("leadNotes")?.value.trim();
+
+   
+
+    const res = await fetch("http://localhost:5000/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        first_name, last_name, email, phone, company, source, status, lead_score, assigned_to, notes
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showErrorPopup(data.message || "Failed to save lead");
+      return;
+    }
+
+   showSuccessPopup("Lead saved successfully", "leadFormSection");
+
+  } catch (err) {
+    console.error(err);
+    showErrorPopup("❌ Server error (Leads)");
+  }
+};
+
+
+
+/* ===============================
+   LOAD ROLES INTO LEAD ASSIGNED TO
+================================ */
+async function loadRolesDropdown() {
+  try {
+    const res = await fetch("http://localhost:5000/api/roles");
+
+    if (!res.ok) {
+      const text = await res.text();
+      console.error("Roles API error:", text);
+      return;
+    }
+
+    const roles = await res.json();
+
+    const select = document.getElementById("leadAssignedTo");
+    if (!select) return;
+
+    // Reset dropdown
+    select.innerHTML = `<option value="">Select Role</option>`;
+
+    roles.forEach(role => {
+      const option = document.createElement("option");
+      option.value = role.role_name;   // IMPORTANT: send role name
+      option.textContent = role.role_name;
+      select.appendChild(option);
+    });
+
+  } catch (err) {
+    console.error("❌ Failed to load roles:", err);
+  }
+}
+
+/* ===============================
+   INIT
+================================ */
+function showLeadForm() {
+  hideAllSections();
+  document.getElementById("leadFormSection")?.classList.remove("hidden");
+  loadRolesDropdown(); // ✅ THIS is the correct place
+}
+
+
+
+
+/* ===============================
+   CUSTOMERS
+================================ */
+window.saveCustomer = async function () {
+  try {
+    const customer_name = document.getElementById("customerName")?.value.trim();
+    const email = document.getElementById("customerEmail")?.value.trim();
+    const phone = document.getElementById("customerPhone")?.value.trim();
+    const company = document.getElementById("customerCompany")?.value.trim();
+    const address = document.getElementById("customerAddress")?.value.trim();
+    const city = document.getElementById("customerCity")?.value.trim();
+    const state = document.getElementById("customerState")?.value.trim();
+    const country = document.getElementById("customerCountry")?.value;
+    const industry = document.getElementById("customerIndustry")?.value;
+    const assigned_to = document.getElementById("customerAssignedTo")?.value;
+
+    
+
+    const res = await fetch("http://localhost:5000/api/customers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customer_name, email, phone, company, address, city, state, country, industry, assigned_to
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showErrorPopup(data.message || "Failed to save customer");
+      return;
+    }
+
+     if (!phone) {
+      showErrorPopup("Phone number is required");
+      phoneEl?.focus();
+      return;
+    }
+
+    showSuccessPopup("Customer saved successfully", "customerFormSection");
+
+  } catch (err) {
+    console.error(err);
+    showErrorPopup("❌ Server error (Customers)");
+  }
+};
+/* ===============================
+   LOAD ROLES INTO CUSTOMER ASSIGNED TO
+================================ */
+async function loadCustomerRolesDropdown() {
+  try {
+    const res = await fetch("http://localhost:5000/api/roles");
+
+    if (!res.ok) {
+      console.error("Failed to load roles");
+      return;
+    }
+
+    const roles = await res.json();
+
+    const select = document.getElementById("customerAssignedTo");
+    if (!select) return;
+
+    select.innerHTML = `<option value="">Select Role</option>`;
+
+    roles.forEach(role => {
+      const option = document.createElement("option");
+      option.value = role.role_name;
+      option.textContent = role.role_name;
+      select.appendChild(option);
+    });
+
+  } catch (err) {
+    console.error("❌ Failed to load customer roles:", err);
+  }
+}
+ 
+function showCustomerForm() {
+  hideAllSections();
+  document.getElementById("customerFormSection")?.classList.remove("hidden");
+  loadCustomerRolesDropdown(); // ✅ IMPORTANT
+}
+
+
+/* ===============================
+   DEALS
+================================ */
+window.saveDeal = async function () {
+  try {
+    const dealName = document.querySelector("#dealName").value.trim();
+    const customer = document.querySelector("#dealCustomer").value;
+    const stage = document.querySelector("#dealStage").value;
+    const value = document.querySelector("#dealValue").value;
+    const assignedTo = document.querySelector("#dealAssignedTo").value;
+    const notes = document.querySelector("#dealNotes").value.trim();
+
+   
+
+    const res = await fetch("http://localhost:5000/api/deals", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dealName, customer, stage, value, assignedTo, notes })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showErrorPopup(data.message || "Failed to save deal");
+      return;
+    }
+
+   showSuccessPopup("Deal saved successfully", "dealFormSection");
+
+  } catch (err) {
+    console.error(err);
+    showErrorPopup("❌ Server error (Deals)");
+  }
+};
+
+/* ===============================
+   LOAD ROLES INTO DEAL ASSIGNED TO
+================================ */
+async function loadDealRolesDropdown() {
+  try {
+    const res = await fetch("http://localhost:5000/api/roles");
+
+    if (!res.ok) {
+      console.error("Failed to load roles");
+      return;
+    }
+
+    const roles = await res.json();
+
+    const select = document.getElementById("dealAssignedTo");
+    if (!select) return;
+
+    select.innerHTML = `<option value="">Select Role</option>`;
+
+    roles.forEach(role => {
+      const option = document.createElement("option");
+      option.value = role.role_name;
+      option.textContent = role.role_name;
+      select.appendChild(option);
+    });
+  } catch (err) {
+    console.error("❌ Failed to load deal roles:", err);
+  }
+}
+function showDealForm() {
+  hideAllSections();
+  document.getElementById("dealFormSection")?.classList.remove("hidden");
+  loadDealRolesDropdown(); // ✅ REQUIRED
+}
+
+
+window.saveTask = async function () {
+  try {
+    const title = document.getElementById("taskTitle").value.trim();
+    const assigned_to = document.getElementById("taskAssignedTo").value;
+    const description = document.getElementById("taskDescription").value.trim();
+    const related_type = document.getElementById("taskRelatedType").value;
+    const related_id = document.getElementById("taskRelatedId").value;
+    const priority = document.getElementById("taskPriority").value;
+    const status = document.getElementById("taskStatus").value;
+
+    if (!title ) {
+      showErrorPopup("Title field is required");
+      return;
+    }
+
+    const res = await fetch("http://localhost:5000/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title,
+        assigned_to,
+        description,
+        related_type,
+        related_id,
+        priority,
+        status
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showErrorPopup(data.message || "Failed to save task");
+      return;
+    }
+
+   showSuccessPopup("Task saved successfully", "taskFormSection");
+
+  } catch (err) {
+    console.error(err);
+    showErrorPopup("❌ Server error (Tasks)");
+  }
+};
+
+
+/* ===============================
+    SAVE TASK
+================================ */
+async function saveTask() {
+  try {
+    const title = document.getElementById("taskTitle").value.trim();
+    const assigned_to = document.getElementById("taskAssignedTo").value;
+    const description = document.getElementById("taskDescription").value.trim();
+    const related_type = document.getElementById("taskRelatedType").value;
+    const related_id = document.getElementById("taskRelatedId").value.trim();
+    const priority = document.getElementById("taskPriority").value;
+    const status = document.getElementById("taskStatus").value;
+
+    if (!title) return showErrorPopup("Title is required");
+
+    const res = await fetch("http://localhost:5000/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, assigned_to, description, related_type, related_id, priority, status })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) return showErrorPopup(data.message || "Failed to save task");
+
+    showSuccessPopup("Company profile saved successfully");
+
+
+    // Optional: reset form
+    document.getElementById("taskFormSection").querySelectorAll("input, select, textarea").forEach(el => {
+      if (el.tagName === "SELECT") el.selectedIndex = 0;
+      else el.value = "";
+    });
+
+  } catch (err) {
+    console.error("❌ Server error (Tasks):", err);
+    showErrorPopup("❌ Server error (Tasks)");
+  }
+}
+
+/* ===============================
+   LOAD ROLES INTO TASK ASSIGNED TO
+================================ */
+async function loadTaskRolesDropdown() {
+  try {
+    const res = await fetch("http://localhost:5000/api/roles");
+
+    if (!res.ok) {
+      console.error("Failed to load roles for tasks");
+      return;
+    }
+
+    const roles = await res.json();
+
+    const select = document.getElementById("taskAssignedTo");
+    if (!select) return;
+
+    select.innerHTML = `<option value="">Select Role</option>`;
+
+    roles.forEach(role => {
+      const option = document.createElement("option");
+      option.value = role.role_name;
+      option.textContent = role.role_name;
+      select.appendChild(option);
+    });
+  } catch (err) {
+    console.error("❌ Failed to load task roles:", err);
+  }
+}
+function showTaskForm() {
+  hideAllSections();
+  document.getElementById("taskFormSection")?.classList.remove("hidden");
+  loadTaskRolesDropdown(); // ✅ REQUIRED
+}
+
+
+async function saveCommunication() {
+  try {
+    const type = document.getElementById("commType").value;
+    const related_type = document.getElementById("commRelatedType").value;
+    const related_id = document.getElementById("commReferenceId").value;
+    const subject = document.getElementById("commSubject").value;
+    const message = document.getElementById("commMessage").value;
+    const created_by = document.getElementById("commCreatedBy").value;
+
+    const res = await fetch("http://localhost:5000/api/communications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type,
+        related_type,
+        related_id,
+        subject,
+        message,
+        created_by
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showErrorPopup(data.message || "Failed to save communication");
+      return;
+    }
+
+   showSuccessPopup("Communication saved successfully", "communicationFormSection");
+
+  } catch (err) {
+    console.error(err);
+    showErrorPopup("❌ Server error (Communication)");
+  }
+}
+
+
+/* ===============================
+   LOAD USERS INTO ASSIGNED TO
+================================ */
+async function loadUsersDropdown() {
+  try {
+    const res = await fetch("http://localhost:5000/api/users");
+    const users = await res.json();
+
+    const taskSelect = document.getElementById("taskAssignedTo");
+    if (!taskSelect) return;
+
+    taskSelect.innerHTML = `<option value="">Select User</option>`;
+    users.forEach(user => {
+      const opt = document.createElement("option");
+      opt.value = user._id;
+      opt.textContent = user.name;
+      taskSelect.appendChild(opt);
+    });
+
+  } catch (err) {
+    console.error("Failed to load users for tasks:", err);
+  }
+}
+
+
+
+
+/* ===============================
+   SANITIZATION & VALIDATION
+================================ */
+function sanitize(value) {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .trim();
+}
+
+function isRequired(value, label) {
+  if (!value) {
+    showErrorPopup(`⚠️ ${label} is required`);
+    return false;
+  }
+  return true;
+}
+
+/* ===============================
+   SAVE TICKET
+================================ */
+async function saveTicket(e) {
+  e.preventDefault();
+
+  try {
+    const ticketNumber = sanitize(document.getElementById("ticketNumber").value);
+    const customer = sanitize(document.getElementById("ticketCustomer").value);
+    const subject = sanitize(document.getElementById("ticketSubject").value);
+    const description = sanitize(document.getElementById("ticketDescription").value);
+    const priority = document.getElementById("ticketPriority").value;
+    const status = document.getElementById("ticketStatus").value;
+    const assignedTo = document.getElementById("ticketAssignedTo").value;
+
+    if (!isRequired(ticketNumber, "Ticket Number")) return;
+    if (!isRequired(customer, "Customer")) return;
+    if (!isRequired(subject, "Subject")) return;
+    if (!isRequired(description, "Description")) return;
+
+    const res = await fetch("http://localhost:5000/api/tickets", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ticketNumber,
+        customer,
+        subject,
+        description,
+        priority,
+        status,
+        assignedTo   // ROLE NAME
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) return showErrorPopup(data.message || "Failed to save ticket");
+
+   showSuccessPopup("Company profile saved successfully");
+
+    showSuccessPopup("Ticket saved successfully", "supportTicketSection");
+
+  } catch (err) {
+    console.error("❌ Ticket error:", err);
+    showErrorPopup("❌ Server error (Ticket)");
+  }
+}
+
+/* ===============================
+   LOAD ROLES INTO ASSIGNED TO
+================================ */
+async function loadRolesIntoSelect() {
+  try {
+    const select = document.getElementById("ticketAssignedTo");
+    if (!select) return;
+
+    const res = await fetch("http://localhost:5000/api/roles");
+    if (!res.ok) throw new Error("Failed to fetch roles");
+
+    const roles = await res.json();
+    select.innerHTML = `<option value="">Select Role</option>`;
+
+    roles.forEach(role => {
+      const opt = document.createElement("option");
+      opt.value = role.role_name;
+      opt.textContent = role.role_name;
+      select.appendChild(opt);
+    });
+
+  } catch (err) {
+    console.error("❌ Role load error:", err);
+  }
+}
+
+/* ===============================
+   SHOW SUPPORT TICKET FORM
+================================ */
+function showSupportTicketForm() {
+  hideAllSections();
+  document.getElementById("supportTicketSection").classList.remove("hidden");
+  loadRolesIntoSelect();
+}
+
+
+async function saveCompanyProfile() {
+  const companyName = document.getElementById("companyName").value.trim();
+  const email = document.getElementById("companyEmail").value.trim();
+  const phone = document.getElementById("companyPhone").value.trim();
+  const address = document.getElementById("companyAddress").value.trim();
+  const timezone = document.getElementById("companyTimezone").value;
+
+  // ✅ REQUIRED VALIDATION
+  if (!companyName) {
+    showErrorPopup("❌ Company name is required");
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:5000/api/company-profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        companyName,
+        email,
+        phone,
+        address,
+        timezone
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showErrorPopup(data.message || "❌ Failed to save company profile");
+      return;
+    }
+
+    showSuccessPopup("Company profile updated", "companyProfileSection");
+
+
+  } catch (error) {
+    console.error(error);
+    showErrorPopup("❌ Server not reachable");
+  }
+}
+
+
+async function saveCustomField() {
+  try {
+    const module = document.getElementById("cfModule").value;
+    const field_name = document.getElementById("cfFieldName").value.trim();
+    const field_type = document.getElementById("cfFieldType").value;
+    const is_required = document.getElementById("cfRequired").value === "true";
+
+    // ✅ Validation
+    if (!module || !field_name) {
+      showErrorPopup("⚠️ Module and Field Name are required");
+      return;
+    }
+
+    const res = await fetch("http://localhost:5000/api/custom-fields", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        module,
+        field_name,
+        field_type,
+        is_required
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showErrorPopup(data.message || "❌ Failed to save custom field");
+      return;
+    }
+
+    // ✅ Success popup (your existing popup)
+    showSuccessPopup("Custom field saved", "customFieldsSection");
+    // ✅ Reset form
+    document.getElementById("cfModule").value = "";
+    document.getElementById("cfFieldName").value = "";
+    document.getElementById("cfFieldType").value = "Text";
+    document.getElementById("cfRequired").value = "false";
+
+  } catch (err) {
+    console.error("❌ Custom Field Error:", err);
+    showErrorPopup("❌ Server not reachable");
+  }
+}
+
+
+/* ================= SUCCESS POPUP ================= */
+function showSuccessPopup(message = "Saved successfully", sectionId = null) {
+  const popup = document.getElementById("successPopup");
+  popup.querySelector("p").innerText = message;
+
+  popup.classList.remove("hidden");
+  popup.classList.add("flex");
+
+  // Auto close after 2 seconds
+  setTimeout(() => {
+    closeSuccessPopup();
+
+    // ✅ Reset section inputs if sectionId provided
+    if (sectionId) {
+      resetSection(sectionId);
+    }
+  }, 2000);
+}
+
+function closeSuccessPopup() {
+  const popup = document.getElementById("successPopup");
+  popup.classList.add("hidden");
+  popup.classList.remove("flex");
+}
+
+/* ================= RESET SECTION ================= */
+function resetSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (!section) return;
+
+  // Reset inputs
+  section.querySelectorAll("input").forEach(input => {
+    if (input.type === "checkbox" || input.type === "radio") {
+      input.checked = false;
+    } else if (input.type !== "file") {
+      input.value = "";
+    }
+  });
+
+  // Reset selects
+  section.querySelectorAll("select").forEach(select => {
+    select.selectedIndex = 0;
+  });
+
+  // Reset textareas
+  section.querySelectorAll("textarea").forEach(textarea => {
+    textarea.value = "";
+  });
+}
+
+function onlyDigits(input) {
+    // Remove anything that is NOT a digit
+    input.value = input.value.replace(/\D/g, "");
+  }
+
+  function blockInvalidKeys(e) {
+    // Allow control keys
+    const allowedKeys = [
+      "Backspace",
+      "Delete",
+      "ArrowLeft",
+      "ArrowRight",
+      "Tab"
+    ];
+
+    if (allowedKeys.includes(e.key)) return;
+
+    // Block non-numeric keys
+    if (!/^\d$/.test(e.key)) {
+      e.preventDefault();
+    }
+  }
+
+  function validateCompanyLogo() {
+  const input = document.getElementById("companyLogo");
+  const file = input.files[0];
+
+  if (!file) return true; // nothing selected
+
+  const allowedTypes = [
+    "image/png",
+    "image/jpeg",
+    "image/jpg",
+    "image/webp"
+  ];
+
+  // ❌ Block videos & other files
+  if (!allowedTypes.includes(file.type)) {
+    showErrorPopup("❌ Only image files (PNG, JPG, JPEG, WEBP) are allowed");
+    input.value = ""; // reset input
+    return false;
+  }
+
+  // Optional: size limit (2MB)
+  const maxSize = 2 * 1024 * 1024;
+  if (file.size > maxSize) {
+    showErrorPopup("❌ Image size must be less than 2MB");
+    input.value = "";
+    return false;
+  }
+
+  return true;
+}
+
+
+
+function checkAuth() {
+  const token = localStorage.getItem("token");
+
+  const loginBtn = document.getElementById("loginBtn");
+  const signupBtn = document.getElementById("signupBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const userBtn = document.getElementById("userBtn");
+
+  const mobileLoginBtn = document.getElementById("mobileLoginBtn");
+  const mobileSignupBtn = document.getElementById("mobileSignupBtn");
+  const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
+  const mobileUserBtn = document.getElementById("mobileUserBtn");
+
+  if (token) {
+    loginBtn?.classList.add("hide-auth");
+    signupBtn?.classList.add("hide-auth");
+    mobileLoginBtn?.classList.add("hide-auth");
+    mobileSignupBtn?.classList.add("hide-auth");
+
+    logoutBtn?.classList.remove("hide-auth");
+    mobileLogoutBtn?.classList.remove("hide-auth");
+    userBtn?.classList.remove("hide-auth");
+    mobileUserBtn?.classList.remove("hide-auth");
+  } else {
+    loginBtn?.classList.remove("hide-auth");
+    signupBtn?.classList.remove("hide-auth");
+    mobileLoginBtn?.classList.remove("hide-auth");
+    mobileSignupBtn?.classList.remove("hide-auth");
+
+    logoutBtn?.classList.add("hide-auth");
+    mobileLogoutBtn?.classList.add("hide-auth");
+    userBtn?.classList.add("hide-auth");
+    mobileUserBtn?.classList.add("hide-auth");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", checkAuth);
+
+
+function logout() {
+  localStorage.removeItem("token");
+  window.location.href = "login.html";
+}
+
+
+
+
+/* ===============================
+   INIT
+================================ */
+document.addEventListener("DOMContentLoaded", loadUsersDropdown);
+
+
+</script>
+
+</body>
+
+
+</html>   

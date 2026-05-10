@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC CRM</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    .hide-auth {
+      display: none !important;
+    }
+  </style>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- ================= NAVBAR ================= -->
+<header class="w-full bg-white/90 backdrop-blur border-b border-orange-100 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="text-2xl font-extrabold tracking-wide">
+      <span class="text-orange-500">PC</span>
+      <span class="text-gray-900">CRM</span>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:block">
+      <ul class="flex items-center gap-8 text-gray-700 font-medium">
+        <li><a href="index.html" class="hover:text-orange-500 transition">Home</a></li>
+        <li><a href="#" class="hover:text-orange-500 transition">Features</a></li>
+        <li><a href="pricing.html" class="hover:text-orange-500 transition">Pricing</a></li>
+        
+        <!-- User button - hidden by default -->
+        <li id="userBtn" class="hide-auth">
+          <a href="dashboard.html" class="hover:text-orange-500 transition">User</a>
+        </li>
+
+        <li class="h-6 w-px bg-gray-300" id="navDivider"></li>
+        <li id="loginBtn"><a href="login.html" class="hover:text-orange-500 transition">Log in</a></li>
+        <li id="signupBtn">
+          <a href="signup.html"
+             class="px-5 py-2 rounded-full bg-orange-500 text-white font-semibold
+                    hover:bg-orange-600 transition shadow-sm">
+            Sign Up
+          </a>
+        </li>
+        <!-- logout button here -->
+        <li id="logoutBtn" class="hide-auth">
+          <button onclick="logout()"
+             class="px-5 py-2 rounded-full bg-gray-500 text-white font-semibold
+                    hover:bg-gray-600 transition shadow-sm">
+            Logout
+          </button>
+        </li>
+      </ul>
+    </nav>
+    
+
+    <!-- Hamburger (Mobile Only) -->
+    <button onclick="toggleMenu()" class="md:hidden text-2xl text-gray-700">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-orange-100">
+    <ul class="flex flex-col px-6 py-4 gap-4 text-gray-700 font-medium">
+      <li><a href="index.html" class="hover:text-orange-500">Home</a></li>
+      <li><a href="#" class="hover:text-orange-500">Features</a></li>
+      <li><a href="pricing.html" class="hover:text-orange-500">Pricing</a></li>
+      
+      <!-- Mobile User button - hidden by default -->
+      <li id="mobileUserBtn" class="hide-auth">
+        <a href="dashboard.html" class="hover:text-orange-500">User</a>
+      </li>
+
+      <li class="border-t pt-4" id="mobileLoginBtn">
+        <a href="login.html" class="hover:text-orange-500">Log in</a>
+      </li>
+
+      <li id="mobileSignupBtn">
+        <a href="signup.html"
+           class="block text-center px-5 py-2 rounded-full bg-orange-500
+                  text-white font-semibold hover:bg-orange-600 transition shadow-sm">
+          Sign Up
+        </a>
+      </li>
+
+      <li id="mobileLogoutBtn" class="hide-auth">
+        <button onclick="logout()"
+           class="w-full px-5 py-2 rounded-full bg-gray-500 text-white font-semibold
+                  hover:bg-gray-600 transition shadow-sm">
+          Logout
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+
+
+<section class="py-20 px-4 max-w-7xl mx-auto text-center">
+
+  <!-- Heading -->
+  <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+    Manage Your Customers <span class="text-orange-500">Smarter</span> with PC CRM
+  </h1>
+
+  <!-- Subheading -->
+  <p class="mt-6 text-gray-600 text-base md:text-lg max-w-3xl mx-auto">
+    PC CRM helps you track leads, manage customers, organize sales, and
+    streamline communication — all from one powerful, easy-to-use dashboard.
+  </p>
+
+  <!-- Features Grid -->
+  <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+    <!-- Card -->
+    <div class="bg-white shadow-lg rounded-2xl p-6
+                hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+      <img src="img1.png" class="w-full h-36 object-contain mx-auto mb-5" />
+      <h3 class="text-lg font-semibold text-gray-900 mb-2">
+        On-Site Lead Generation
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Generate, track, and manage leads and conversations from a single place.
+      </p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white shadow-lg rounded-2xl p-6
+                hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+      <img src="img2.png" class="w-full h-36 object-contain mx-auto mb-5" />
+      <h3 class="text-lg font-semibold text-gray-900 mb-2">
+        Invoicing
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Create, send, and manage quotes and invoices directly from your CRM.
+      </p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white shadow-lg rounded-2xl p-6
+                hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+      <img src="img3.png" class="w-full h-36 object-contain mx-auto mb-5" />
+      <h3 class="text-lg font-semibold text-gray-900 mb-2">
+        Help Desk & Ticketing
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Deliver fast, reliable customer support with built-in ticket management.
+      </p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white shadow-lg rounded-2xl p-6
+                hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+      <img src="img4.png" class="w-full h-36 object-contain mx-auto mb-5" />
+      <h3 class="text-lg font-semibold text-gray-900 mb-2">
+        Field Force Management
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Monitor field teams in real time with mobile-friendly tracking tools.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+<section class="w-full bg-gray-50 py-24">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-20">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+        Customer Management Module
+      </h2>
+      <p class="mt-4 text-gray-600 text-base md:text-lg">
+        A centralized system to manage customer information, communication history,
+        transactions, and follow-ups — all in one secure dashboard.
+      </p>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Card -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 
+                  hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="text-lg font-semibold text-orange-500 mb-3">
+          Customer Profiles
+        </h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Maintain complete customer records including contact details, company data,
+          and interaction history in one organized view.
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 
+                  hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="text-lg font-semibold text-orange-500 mb-3">
+          Call Logs
+        </h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Access a detailed timeline of all call interactions with timestamps,
+          notes, and follow-up records.
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 
+                  hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="text-lg font-semibold text-orange-500 mb-3">
+          Email History
+        </h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          View and track all email communications to ensure consistent
+          and transparent customer engagement.
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 
+                  hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="text-lg font-semibold text-orange-500 mb-3">
+          Purchase & Invoice Tracking
+        </h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Monitor orders, invoices, and transaction history to better
+          understand buying behavior and revenue patterns.
+        </p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 
+            hover:shadow-xl hover:-translate-y-1 transition duration-300">
+  <h3 class="text-lg font-semibold text-orange-500 mb-3">
+    Customer Segmentation
+  </h3>
+  <p class="text-gray-600 text-sm leading-relaxed">
+    Categorize customers based on behavior, purchase history,
+    and engagement levels for smarter targeting.
+  </p>
+</div>
+
+
+      <!-- Card -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 
+                  hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="text-lg font-semibold text-orange-500 mb-3">
+          Notes & Reminders
+        </h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Add internal notes and schedule reminders to ensure
+          timely follow-ups and improved relationship management.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  
+  
+
+  <section class="w-full py-24">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Heading -->
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold tracking-tight text-gray-900">
+          Task & Follow-Up System
+        </h2>
+        <p class="text-gray-600 mt-3 text-lg">
+          Stay organized with daily tasks, call reminders, and instant notifications.
+        </p>
+      </div>
+
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+       
+        <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-200 
+                    hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+          <h3 class="text-2xl font-semibold text-orange-500 mb-3">Daily Tasks</h3>
+          <p class="text-gray-700 text-sm leading-relaxed">
+            Create and manage your day-to-day tasks to ensure productivity and timely completion.
+          </p>
+        </div>
+
+        
+        <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-200 
+                    hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+          <h3 class="text-2xl font-semibold text-orange-500 mb-3">Call Reminders</h3>
+          <p class="text-gray-700 text-sm leading-relaxed">
+            Get reminders for scheduled client calls and follow-ups to never miss important conversations.
+          </p>
+        </div>
+
+        
+        <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-200 
+                    hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+          <h3 class="text-2xl font-semibold text-orange-500 mb-3">Notification Alerts (SMS / WhatsApp)</h3>
+          <p class="text-gray-700 text-sm leading-relaxed">
+            Receive instant alerts via SMS or WhatsApp for tasks, reminders, and pending follow-ups.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="bg-gray-50 py-20">
+  <div class="max-w-4xl mx-auto px-6">
+
+    <!-- Heading -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-800">
+        Have a <span class="text-orange-500">Question?</span>
+      </h1>
+      <p class="mt-3 text-gray-500">
+        We’d love to hear from you. Fill out the form and we’ll get back to you shortly.
+      </p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white shadow-lg rounded-2xl p-8 md:p-10">
+
+      <form action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+        <input type="hidden" name="access_key" value="2291b950-f84e-4a4c-b64f-d6d948416a57">
+
+        <!-- Name -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            Name
+          </label>
+          <input
+            type="text"
+            name="name"
+            placeholder="Enter your name"
+            required
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+          />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            Email
+          </label>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+          />
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            Phone Number
+          </label>
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Enter your phone number"
+            required
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+          />
+        </div>
+
+        <!-- Message -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            Message
+          </label>
+          <textarea
+            name="message"
+            rows="5"
+            placeholder="Write your message here..."
+            required
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Button -->
+        <div class="text-right">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg shadow transition-all duration-200"
+          >
+            Send Message
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+   <footer class="bg-[#1f1f1f] text-gray-300 pt-16 pb-10">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+
+        <!-- Left section -->
+        <div>
+            <div class="flex items-center gap-2">
+                <span class="text-3xl font-bold text-orange-600">PC CRM</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-7 h-7 text-orange-600" viewBox="0 0 16 16">
+                    <path d="M8 1.5A1.5 1.5 0 0 0 6.5 3v10A1.5 1.5 0 0 0 8 14.5h6A1.5 1.5 0 0 0 15.5 13V3A1.5 1.5 0 0 0 14 1.5H8z"/>
+                </svg>
+            </div>
+
+            <p class="mt-6 leading-relaxed">
+                Transform your memories into stunning digital flipbooks.
+                Professional templates, easy-to-use interface, and beautiful
+                results that will last forever.
+            </p>
+
+            <!-- Social icons -->
+            <div class="flex items-center gap-5 mt-6 text-xl">
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="hover:text-white">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+            <h3 class="text-lg font-semibold text-white">Quick Links</h3>
+            <ul class="mt-6 space-y-3">
+                <li><a href="#" class="hover:text-white">Home</a></li>
+                <li><a href="#" class="hover:text-white">Demo</a></li>
+                <li><a href="#" class="hover:text-white">Pricing</a></li>
+                <li><a href="#" class="hover:text-white">About Us</a></li>
+                <li><a href="#" class="hover:text-white">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Account Links -->
+        <div>
+            <h3 class="text-lg font-semibold text-white">Account</h3>
+            <ul class="mt-6 space-y-3">
+                <li><a href="#" class="hover:text-white">Login</a></li>
+                <li><a href="#" class="hover:text-white">Sign Up</a></li>
+                <li><a href="#" class="hover:text-white">Forgot Password</a></li>
+                <li><a href="#" class="hover:text-white">Help & Support</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+
+        <p class="text-gray-400">
+            © 2025 FlipBook Studio. All rights reserved.
+        </p>
+
+        <div class="flex gap-6">
+            <a href="#" class="hover:text-white">Privacy Policy</a>
+            <a href="#" class="hover:text-white">Terms of Service</a>
+            <a href="#" class="hover:text-white">Cookie Policy</a>
+        </div>
+    </div>
+
+</footer>
+
+
+<script>
+ function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("hidden");
+  }
+
+  function updateNavbarAuth() {
+    const token = sessionStorage.getItem("token");
+    console.log("🔍 Checking token - Token exists:", !!token, "Token value:", token ? token.substring(0, 20) + "..." : "null");
+
+    // Get all elements
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const userBtn = document.getElementById("userBtn");
+    const mobileLoginBtn = document.getElementById("mobileLoginBtn");
+    const mobileSignupBtn = document.getElementById("mobileSignupBtn");
+    const mobileUserBtn = document.getElementById("mobileUserBtn");
+    const navDivider = document.getElementById("navDivider");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
+
+
+
+    if (token) {
+      // ✅ USER IS LOGGED IN - Show User button, Hide Login/Signup
+      console.log("✅ User logged in - Hiding Login/Signup, Showing User button");
+      
+      // Hide login/signup buttons
+      if (loginBtn) loginBtn.classList.add("hide-auth");
+      if (signupBtn) signupBtn.classList.add("hide-auth");
+      if (mobileLoginBtn) mobileLoginBtn.classList.add("hide-auth");
+      if (mobileSignupBtn) mobileSignupBtn.classList.add("hide-auth");
+      if (navDivider) navDivider.classList.add("hide-auth");
+      if (logoutBtn) logoutBtn.classList.remove("hide-auth");
+      if (mobileLogoutBtn) mobileLogoutBtn.classList.remove("hide-auth");
+
+      // Show user button
+      if (userBtn) userBtn.classList.remove("hide-auth");
+      if (mobileUserBtn) mobileUserBtn.classList.remove("hide-auth");
+
+    } else {
+      // ❌ USER NOT LOGGED IN - Hide User button, Show Login/Signup
+      console.log("❌ User not logged in - Showing Login/Signup, Hiding User button");
+      
+      // Show login/signup buttons
+      if (loginBtn) loginBtn.classList.remove("hide-auth");
+      if (signupBtn) signupBtn.classList.remove("hide-auth");
+      if (mobileLoginBtn) mobileLoginBtn.classList.remove("hide-auth");
+      if (mobileSignupBtn) mobileSignupBtn.classList.remove("hide-auth");
+      if (navDivider) navDivider.classList.remove("hide-auth");
+
+      // Hide user button
+      if (userBtn) userBtn.classList.add("hide-auth");
+      if (mobileUserBtn) mobileUserBtn.classList.add("hide-auth");
+      if (logoutBtn) logoutBtn.classList.add("hide-auth");
+      if (mobileLogoutBtn) mobileLogoutBtn.classList.add("hide-auth");
+    }
+  }
+
+  // Check on page load
+  document.addEventListener("DOMContentLoaded", () => {
+    console.log("📄 DOMContentLoaded fired - Calling updateNavbarAuth");
+    updateNavbarAuth();
+  });
+
+  // Also check immediately (in case DOMContentLoaded already fired)
+  if (document.readyState === "loading") {
+    console.log("📄 Document still loading...");
+  } else {
+    console.log("📄 Document already loaded - Calling updateNavbarAuth immediately");
+    updateNavbarAuth();
+  }
+
+  // Check again after a small delay to handle any timing issues
+  setTimeout(() => {
+    console.log("⏱️ Delayed check - Calling updateNavbarAuth after 500ms");
+    updateNavbarAuth();
+  }, 500);
+
+  // Listen for storage changes from other windows
+  window.addEventListener("storage", (e) => {
+    if (e.key === "token" || e.key === null) {
+      console.log("💾 Storage event fired - token updated:", e.newValue);
+      updateNavbarAuth();
+    }
+  });
+
+  function logout() {
+    console.log("Logging out...");
+    
+    // Call backend logout endpoint
+    fetch("http://localhost:5000/api/logout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    }).then(res => {
+      console.log("✅ Logout confirmed by server");
+    }).catch(err => {
+      console.error("Logout error:", err);
+    }).finally(() => {
+      // Clear token from sessionStorage
+      sessionStorage.removeItem("token");
+      console.log("✅ Token removed from sessionStorage");
+      // Redirect to home page
+      window.location.href = "index.html";
+    });
+  }
+
+  // DEBUG FUNCTION - Call from console: debugAuth()
+  window.debugAuth = function() {
+    console.log("========== AUTH DEBUG INFO ==========");
+    
+    // Check token
+    const token = sessionStorage.getItem("token");
+    console.log("📌 TOKEN:");
+    console.log("   - Exists in sessionStorage:", !!token);
+    console.log("   - Token value:", token ? token.substring(0, 30) + "..." : "null");
+    
+    // Check DOM elements
+    console.log("\n📌 DOM ELEMENTS:");
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const userBtn = document.getElementById("userBtn");
+    const mobileLoginBtn = document.getElementById("mobileLoginBtn");
+    const mobileSignupBtn = document.getElementById("mobileSignupBtn");
+    const mobileUserBtn = document.getElementById("mobileUserBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    
+    console.log("   - loginBtn exists:", !!loginBtn);
+    console.log("   - signupBtn exists:", !!signupBtn);
+    console.log("   - userBtn exists:", !!userBtn);
+    console.log("   - mobileLoginBtn exists:", !!mobileLoginBtn);
+    console.log("   - mobileSignupBtn exists:", !!mobileSignupBtn);
+    console.log("   - mobileUserBtn exists:", !!mobileUserBtn);
+    console.log("   - logoutBtn exists:", !!logoutBtn);
+    
+    // Check CSS classes
+    console.log("\n📌 CSS CLASSES (hide-auth):");
+    console.log("   - loginBtn has 'hide-auth':", loginBtn?.classList.contains("hide-auth"));
+    console.log("   - signupBtn has 'hide-auth':", signupBtn?.classList.contains("hide-auth"));
+    console.log("   - userBtn has 'hide-auth':", userBtn?.classList.contains("hide-auth"));
+    console.log("   - mobileLoginBtn has 'hide-auth':", mobileLoginBtn?.classList.contains("hide-auth"));
+    console.log("   - mobileSignupBtn has 'hide-auth':", mobileSignupBtn?.classList.contains("hide-auth"));
+    console.log("   - mobileUserBtn has 'hide-auth':", mobileUserBtn?.classList.contains("hide-auth"));
+    console.log("   - logoutBtn has 'hide-auth':", logoutBtn?.classList.contains("hide-auth"));
+    
+    // Check visibility
+    console.log("\n📌 VISIBILITY (computed style):");
+    console.log("   - loginBtn display:", window.getComputedStyle(loginBtn).display);
+    console.log("   - signupBtn display:", window.getComputedStyle(signupBtn).display);
+    console.log("   - userBtn display:", window.getComputedStyle(userBtn).display);
+    console.log("   - mobileLoginBtn display:", window.getComputedStyle(mobileLoginBtn).display);
+    console.log("   - mobileSignupBtn display:", window.getComputedStyle(mobileSignupBtn).display);
+    console.log("   - mobileUserBtn display:", window.getComputedStyle(mobileUserBtn).display);
+    
+    console.log("\n======================================");
+    console.log("If token exists but buttons show, check if 'hide-auth' class is applied correctly");
+    console.log("If 'hide-auth' class exists but buttons still show, check CSS .hide-auth rule");
+  }
+</script>
+</body>
+</html>
+
